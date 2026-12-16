@@ -1,3 +1,5 @@
+'use client'
+
 import { useEditorStore } from '@/src/store/editorStore'
 import Konva from 'konva';
 import React, { useEffect, useRef } from 'react'

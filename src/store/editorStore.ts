@@ -1,5 +1,5 @@
 import { create } from "zustand";
-import { Adjustments, EditorState, INITIAL_EDITOR_STATE } from "../types/editor";
+import { Adjustments, EditorState, FilterName, INITIAL_EDITOR_STATE } from "../types/editor";
 
 type EditorStore = {
     // history of states
@@ -18,6 +18,11 @@ type EditorStore = {
     redo:() => void;
     setActiveTool:(tool: EditorStore['activeTool']) => void;
     select: (id: string| null) => void;
+    editBase: EditorState | null;
+    liveAdjustment:(key: keyof Adjustments, value: number) => void;
+    beginEdit:() => void;
+    endEdit:() => void;
+    setFilter:(f: FilterName) => void;
 };
 
 export const useEditorStore = create((set,get) : EditorStore => ({
@@ -26,6 +31,7 @@ export const useEditorStore = create((set,get) : EditorStore => ({
     future: [],
     selectedId: null,
     activeTool:'select',
+    editBase: null,
 
     commit: (next)=> set((s)=> ({
         past: [...s.past, s.present],
@@ -77,4 +83,23 @@ export const useEditorStore = create((set,get) : EditorStore => ({
     setActiveTool: (tool) => set({activeTool: tool}),
     select: (id)=> set({selectedId: id}),
 
+    beginEdit: () => set((s) => ({ editBase: s.present })),
+
+    liveAdjustment:(key, value) =>set((s)=>({
+        present:{
+            ...s.present,
+            adjustments:{
+                ...s.present.adjustments,
+                [key]: value
+        }
+}})),
+
+endEdit: () =>
+  set((s) =>
+    s.editBase && s.editBase !== s.present
+      ? { past: [...s.past, s.editBase], future: [], editBase: null }
+      : { editBase: null }
+  ),
+
+  setFilter: (f) => get().commit({...get().present, filter: f}),
 }));
