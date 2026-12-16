@@ -33,25 +33,45 @@ export const useEditorStore = create((set,get) : EditorStore => ({
         future: []
     })),
 
-    setImage:(src, width, heght)=>{
+    setImage:(src, width, height)=>{
         // TODO: call get().commit with a new state that has imageSrc and size set
+        get().commit({
+            ...get().present,
+            imageSrc: src,
+            size:{width, height}
+    })
     },
 
     setAdjustments:(key, values)=>{
-          // TODO: copy present, change one adjustment, commit
+        const p = get().present
+        get().commit({...p, adjustments:{...p.adjustments, [key]: values}})
+
     },
 
-    undo: () => set((s) => {
-           // TODO: if past is empty, return s unchanged.
-      // otherwise: previous = last item of past,
-      // present becomes previous, old present goes to the front of future.
+    undo: () => 
+        set((s) => {
+        if(s.past.length === 0 ) return s;
+        const previous = s.past[s.past.length -1]
+        
+        return {
+            past: s.past.slice(0,-1),
+            present: previous,
+            future: [s.present, ...s.future]
+        }
 
-      return s
+
     }),
 
     redo: () => set((s)=>{
-        // TODO: mirror of undo
-        return s
+        if(s.future.length === 0) return s;
+
+        const[ next, ...rest] = s.future
+
+        return {
+            past: [...s.past, s.present],
+            present: next,
+            future: rest
+        }
     }),
 
     setActiveTool: (tool) => set({activeTool: tool}),
