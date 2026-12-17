@@ -49,30 +49,31 @@ export function TransformPanel() {
 
       <section className="space-y-2">
         <h3 className="text-sm font-medium">Crop</h3>
-        {hasImage && <FreeCrop />}
-        <div className="grid grid-cols-2 gap-2">
-          {RATIOS.map(({ label, value }) => (
-            <Button
-              key={label}
-              onClick={() => setCrop(centeredCrop(size, value))}
-              variant="outline"
-            >
-              {/* a small box in the same shape as the crop */}
-              <span
-                className="h-3 border-2 border-current"
-                style={{ aspectRatio: value }}
-              />
-              {label}
-            </Button>
-          ))}
-        </div>
-        <Button
-          className={"w-full"}
-          onClick={() => setCrop(null)}
-          variant="ghost"
-        >
-          Reset Crop
-        </Button>
+        <CropControls canCrop={hasImage}>
+          <div className="grid grid-cols-2 gap-2">
+            {RATIOS.map(({ label, value }) => (
+              <Button
+                key={label}
+                onClick={() => setCrop(centeredCrop(size, value))}
+                variant="outline"
+              >
+                {/* a small box in the same shape as the crop */}
+                <span
+                  className="h-3 border-2 border-current"
+                  style={{ aspectRatio: value }}
+                />
+                {label}
+              </Button>
+            ))}
+          </div>
+          <Button
+            className={"w-full"}
+            onClick={() => setCrop(null)}
+            variant="ghost"
+          >
+            Reset Crop
+          </Button>
+        </CropControls>
       </section>
 
       {/* key remounts the form whenever size changes (undo/redo/resize), so it never shows stale numbers */}
@@ -81,7 +82,14 @@ export function TransformPanel() {
   );
 }
 
-function FreeCrop() {
+// shows the ratio buttons (children), or only Apply and Cancel while cropping
+function CropControls({
+  canCrop,
+  children,
+}: {
+  canCrop: boolean;
+  children: React.ReactNode;
+}) {
   const isCropping = useEditorStore((s) => s.cropDraft !== null);
   const setCropDraft = useEditorStore((s) => s.setCropDraft);
   const applyCrop = useEditorStore((s) => s.applyCrop);
@@ -89,28 +97,42 @@ function FreeCrop() {
   // leaving this panel cancels a crop that was not applied
   useEffect(() => () => setCropDraft(null), [setCropDraft]);
 
-  if (!isCropping) {
+  if (isCropping) {
     return (
-      <Button
-        className="w-full"
-        onClick={() =>
-          setCropDraft({ x: 0.1, y: 0.1, width: 0.8, height: 0.8 })
-        }
-        variant="outline"
-      >
-        <Icons.crop />
-        Free crop
-      </Button>
+      <div className="border-primary bg-primary/10 space-y-3 rounded-lg border p-3">
+        <p className="text-sm">
+          Drag the box or its handles over the area you want to keep.
+        </p>
+        <div className="flex justify-end gap-2">
+          <Button onClick={() => setCropDraft(null)} variant="ghost">
+            Cancel
+          </Button>
+          <Button onClick={applyCrop}>Apply crop</Button>
+        </div>
+      </div>
     );
   }
 
   return (
-    <div className="grid grid-cols-2 gap-2">
-      <Button onClick={() => setCropDraft(null)} variant="outline">
-        Cancel
-      </Button>
-      <Button onClick={applyCrop}>Apply</Button>
-    </div>
+    <>
+      {canCrop && (
+        <>
+          <Button
+            className="w-full"
+            onClick={() =>
+              setCropDraft({ x: 0.1, y: 0.1, width: 0.8, height: 0.8 })
+            }
+          >
+            <Icons.crop />
+            Free crop
+          </Button>
+          <p className="text-muted-foreground text-center text-xs">
+            or pick a ratio
+          </p>
+        </>
+      )}
+      {children}
+    </>
   );
 }
 

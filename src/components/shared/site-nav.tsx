@@ -3,7 +3,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 
 const LINKS = [
-  { href: "/", label: "Editor" },
+  { href: "/editor", label: "Editor" },
   { href: "/feed", label: "Feed" },
   { href: "/profile", label: "Profile" },
 ];
@@ -14,7 +14,9 @@ export function SiteNav({ children }: { children?: React.ReactNode }) {
 
   return (
     <nav className="flex h-12 shrink-0 items-center gap-6 border-b px-4">
-      <span className="font-semibold">PixelStudio</span>
+      <Link className="font-semibold" href="/editor">
+        PixelStudio
+      </Link>
       {LINKS.map((l) => (
         <Link
           className={

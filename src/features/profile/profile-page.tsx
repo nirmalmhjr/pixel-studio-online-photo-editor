@@ -63,7 +63,7 @@ export function ProfilePage() {
           </div>
           <Link
             className={buttonVariants({ className: "ml-auto" })}
-            href="/"
+            href="/editor"
             onClick={resetEditor}
           >
             New post

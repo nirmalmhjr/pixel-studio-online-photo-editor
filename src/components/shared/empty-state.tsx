@@ -10,7 +10,7 @@ export function EmptyState({ title, text }: { title: string; text: string }) {
       </div>
       <h2 className="font-semibold">{title}</h2>
       <p className="text-muted-foreground text-sm">{text}</p>
-      <Link className={buttonVariants()} href="/">
+      <Link className={buttonVariants()} href="/editor">
         Open the editor
       </Link>
     </div>

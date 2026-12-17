@@ -1,9 +1,6 @@
-import { EditorShell } from "../features/editor/editor-shell";
+import { redirect } from "next/navigation";
 
+// the editor is the app's home page
 export default function Home() {
-  return (
-    <div>
-      <EditorShell />
-    </div>
-  );
+  redirect("/editor");
 }
