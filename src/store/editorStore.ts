@@ -8,7 +8,7 @@ import type {
   StickerLayer,
   TextLayer,
 } from "../types/editor";
-import { INITIAL_EDITOR_STATE } from "../types/editor";
+import { DEFAULT_ADJUSTMENTS, INITIAL_EDITOR_STATE } from "../types/editor";
 
 type LayerPatch = Partial<Omit<TextLayer, "id" | "type">> &
   Partial<Omit<StickerLayer, "id" | "type">>;
@@ -29,6 +29,7 @@ interface EditorStore {
   past: EditorState[];
   present: EditorState;
   redo: () => void;
+  resetAdjustments: () => void;
   resize: (width: number, height: number) => void;
   rotate: (deg: number) => void;
   select: (id: string | null) => void;
@@ -129,6 +130,9 @@ export const useEditorStore = create(
           ? { past: [...s.past, s.editBase], future: [], editBase: null }
           : { editBase: null }
       ),
+
+    resetAdjustments: () =>
+      get().commit({ ...get().present, adjustments: DEFAULT_ADJUSTMENTS }),
 
     setFilter: (f) => get().commit({ ...get().present, filter: f }),
     rotate: (deg) => {

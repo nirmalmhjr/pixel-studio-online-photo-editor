@@ -1,3 +1,4 @@
+import { Button } from "@/components/ui/button";
 import { Slider } from "@/components/ui/slider";
 import { useEditorStore } from "@/store/editorStore";
 
@@ -12,32 +13,49 @@ export function AdjustPanel() {
   const beginEdit = useEditorStore((state) => state.beginEdit);
   const liveAdjustment = useEditorStore((state) => state.liveAdjustment);
   const endEdit = useEditorStore((state) => state.endEdit);
-  // const editBase = useEditorStore(state => state.editBase)
+  const resetAdjustments = useEditorStore((state) => state.resetAdjustments);
+
+  const isChanged = CONTROLS.some(({ key }) => adjustments[key] !== 0);
 
   return (
     <div className="space-y-4">
       {CONTROLS.map((control) => (
-        <div className="space-y-2 text-sm" key={control.key}>
-          <span className="block text-sm" id={`${control.key}-label`}>
-            {control.label}
-            <Slider
-              aria-labelledby={`${control.key}-label`}
-              max={control.max}
-              min={control.min}
-              onValueChange={(value) => {
-                beginEdit();
-                liveAdjustment(
-                  control.key,
-                  Array.isArray(value) ? value[0] : value
-                );
-              }}
-              onValueCommitted={endEdit}
-              step={control.step}
-              value={adjustments[control.key]}
-            />
-          </span>
+        <div className="space-y-2" key={control.key}>
+          <div className="flex justify-between text-sm">
+            <span id={`${control.key}-label`}>{control.label}</span>
+            <span className="text-muted-foreground tabular-nums">
+              {/* the sliders have different ranges, brightness is shown as -100 to 100 */}
+              {control.key === "brightness"
+                ? Math.round(adjustments.brightness * 100)
+                : adjustments[control.key]}
+            </span>
+          </div>
+          <Slider
+            aria-labelledby={`${control.key}-label`}
+            max={control.max}
+            min={control.min}
+            onValueChange={(value) => {
+              beginEdit();
+              liveAdjustment(
+                control.key,
+                Array.isArray(value) ? value[0] : value
+              );
+            }}
+            onValueCommitted={endEdit}
+            step={control.step}
+            value={adjustments[control.key]}
+          />
         </div>
       ))}
+
+      <Button
+        className="w-full"
+        disabled={!isChanged}
+        onClick={resetAdjustments}
+        variant="outline"
+      >
+        Reset
+      </Button>
     </div>
   );
 }
