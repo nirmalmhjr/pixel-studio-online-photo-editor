@@ -81,11 +81,12 @@ export const useEditorStore = create(
       })),
 
     setImage: (src, width, height) => {
-      // TODO: call get().commit with a new state that has imageSrc and size set
       get().commit({
         ...get().present,
         imageSrc: src,
         size: { width, height },
+        // a crop belongs to the previous size, so a new photo starts without one
+        crop: null,
       });
     },
 

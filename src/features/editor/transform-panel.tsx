@@ -53,6 +53,7 @@ export function TransformPanel() {
           <div className="grid grid-cols-2 gap-2">
             {RATIOS.map(({ label, value }) => (
               <Button
+                disabled={!hasImage}
                 key={label}
                 onClick={() => setCrop(centeredCrop(size, value))}
                 variant="outline"
