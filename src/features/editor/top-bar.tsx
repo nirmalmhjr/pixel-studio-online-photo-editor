@@ -29,18 +29,14 @@ export function TopBar() {
   }, [undo, redo]);
 
   return (
-    <div className="flex gap-2 border-b p-2">
+    <div className="ml-auto flex gap-2">
       <Button disabled={!canUndo} onClick={undo} variant="outline">
         <Icons.undo className="size-6" />
       </Button>
       <Button disabled={!canRedo} onClick={redo} variant="outline">
         <Icons.redo className="size-6" />
       </Button>
-      <Button
-        className="ml-auto"
-        onClick={() => downloadImage()}
-        variant="outline"
-      >
+      <Button onClick={() => downloadImage()} variant="outline">
         Download
       </Button>
       <PublishDialog />

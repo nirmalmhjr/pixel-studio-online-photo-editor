@@ -8,11 +8,12 @@ const LINKS = [
   { href: "/profile", label: "Profile" },
 ];
 
-export function SiteNav() {
+// children are page specific actions, shown on the right side
+export function SiteNav({ children }: { children?: React.ReactNode }) {
   const pathname = usePathname();
 
   return (
-    <nav className="flex h-12 items-center gap-6 border-b px-4">
+    <nav className="flex h-12 shrink-0 items-center gap-6 border-b px-4">
       <span className="font-semibold">PixelStudio</span>
       {LINKS.map((l) => (
         <Link
@@ -27,6 +28,7 @@ export function SiteNav() {
           {l.label}
         </Link>
       ))}
+      {children}
     </nav>
   );
 }

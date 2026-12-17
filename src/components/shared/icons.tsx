@@ -1,8 +1,12 @@
 import {
+  Blend,
+  Crop,
   Heart,
+  Layers,
   MessageCircle,
   Redo,
   Share2,
+  SlidersHorizontal,
   Trash,
   Trash2,
   Undo,
@@ -16,4 +20,8 @@ export const Icons = {
   messageCircle: MessageCircle,
   share2: Share2,
   trash2: Trash2,
+  crop: Crop,
+  sliders: SlidersHorizontal,
+  blend: Blend,
+  layers: Layers,
 };
