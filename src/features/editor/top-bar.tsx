@@ -4,6 +4,7 @@ import { useEditorStore } from '@/store/editorStore';
 import { Button } from '@/components/ui/button';
 import { downloadImage } from '@/lib/export';
 import { Icons } from '@/components/shared/icons';
+import { PublishDialog } from './publish-dialog';
 
 export function TopBar() {
   const undo = useEditorStore((s) => s.undo);
@@ -31,6 +32,7 @@ export function TopBar() {
         <Icons.redo className='size-6 text-black'/>
         </Button>
       <Button onClick={()=>downloadImage()} variant="outline" className='ml-auto'>Download</Button>
+      <PublishDialog />
       
     </div>
   );

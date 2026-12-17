@@ -13,7 +13,7 @@ export function AdjustPanel() {
     const beginEdit = useEditorStore(state => state.beginEdit)
     const liveAdjustment = useEditorStore(state => state.liveAdjustment)
     const endEdit = useEditorStore(state => state.endEdit)
-    const editBase = useEditorStore(state => state.editBase)
+    // const editBase = useEditorStore(state => state.editBase)
 
  
 
