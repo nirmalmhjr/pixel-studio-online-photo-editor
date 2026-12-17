@@ -9,12 +9,14 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { PostCard } from "@/features/feeds/post-card";
 import { useHydrated } from "@/hooks/use-hydrated";
 import { CURRENT_USER } from "@/lib/users";
+import { useEditorStore } from "@/store/editorStore";
 import { useSocialStore } from "@/store/socialStore";
 import { PostGrid } from "./post-grid";
 
 export function ProfilePage() {
   const hydrated = useHydrated();
   const allPosts = useSocialStore((s) => s.posts);
+  const resetEditor = useEditorStore((s) => s.reset);
   // the post shown in the popup
   const [openId, setOpenId] = useState<string | null>(null);
 
@@ -58,7 +60,11 @@ export function ProfilePage() {
               ))}
             </dl>
           </div>
-          <Link className={buttonVariants({ className: "ml-auto" })} href="/">
+          <Link
+            className={buttonVariants({ className: "ml-auto" })}
+            href="/"
+            onClick={resetEditor}
+          >
             New post
           </Link>
         </div>

@@ -29,6 +29,7 @@ interface EditorStore {
   past: EditorState[];
   present: EditorState;
   redo: () => void;
+  reset: () => void;
   resetAdjustments: () => void;
   resize: (width: number, height: number) => void;
   rotate: (deg: number) => void;
@@ -130,6 +131,16 @@ export const useEditorStore = create(
           ? { past: [...s.past, s.editBase], future: [], editBase: null }
           : { editBase: null }
       ),
+
+    // back to an empty editor: no photo and no history
+    reset: () =>
+      set({
+        past: [],
+        present: INITIAL_EDITOR_STATE,
+        future: [],
+        selectedId: null,
+        editBase: null,
+      }),
 
     resetAdjustments: () =>
       get().commit({ ...get().present, adjustments: DEFAULT_ADJUSTMENTS }),
