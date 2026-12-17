@@ -1,10 +1,12 @@
+import type { FilterName } from "../lib/filters";
+
 export interface Adjustments {
   brightness: number; // -1 to 1, default 0
   contrast: number; // -100 to 100, default 0
   saturation: number; // -2 to 10, default 0
 }
 
-export type FilterName = "none" | "grayscale" | "sepia" | "invert";
+export type { FilterName } from "../lib/filters";
 
 export interface TextLayer {
   fill: string;

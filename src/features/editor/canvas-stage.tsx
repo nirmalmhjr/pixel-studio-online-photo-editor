@@ -4,6 +4,7 @@ import Konva from "konva";
 import { useEffect, useRef, useState } from "react";
 import { Group, Image as KonvaImage, Layer, Stage } from "react-konva";
 import useImage from "use-image";
+import { canvasFilters } from "@/lib/filters";
 import { stageRef } from "@/lib/stage-ref";
 import { useEditorStore } from "@/store/editorStore";
 import { OverlayLayer } from "./overlay-layer";
@@ -12,13 +13,6 @@ import { OverlayLayer } from "./overlay-layer";
 // the stage is zoomed to fit the window, so those positions never change
 const STAGE_W = 800;
 const STAGE_H = 520;
-
-const PRESET_FILTERS = {
-  none: [],
-  grayscale: [Konva.Filters.Grayscale],
-  sepia: [Konva.Filters.Sepia],
-  invert: [Konva.Filters.Invert],
-};
 
 export default function CanvasStage() {
   const { imageSrc, size, rotation, crop, adjustments, filter } =
@@ -69,7 +63,7 @@ export default function CanvasStage() {
     Konva.Filters.Brightness,
     Konva.Filters.Contrast,
     Konva.Filters.HSL,
-    ...PRESET_FILTERS[filter],
+    ...canvasFilters(filter),
   ];
 
   //konva filters run on a cached node, so re-cache when things change
