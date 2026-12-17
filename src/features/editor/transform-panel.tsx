@@ -1,16 +1,28 @@
 "use client";
 
 import { useState } from "react";
+import { Icons } from "@/components/shared/icons";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { centeredCrop } from "@/lib/crop";
 import { useEditorStore } from "@/store/editorStore";
 
 const RATIOS = [
+  // Square
   { label: "1:1", value: 1 },
+
+  // Landscape
+  { label: "5:4", value: 5 / 4 },
   { label: "4:3", value: 4 / 3 },
+  { label: "3:2", value: 3 / 2 },
   { label: "16:9", value: 16 / 9 },
+  { label: "21:9", value: 21 / 9 },
+
+  // Portrait
+  { label: "4:5", value: 4 / 5 },
   { label: "3:4", value: 3 / 4 },
+  { label: "2:3", value: 2 / 3 },
+  { label: "9:16", value: 9 / 16 },
 ];
 
 export function TransformPanel() {
@@ -24,9 +36,11 @@ export function TransformPanel() {
         <h3 className="text-sm font-medium">Rotate</h3>
         <div className="grid grid-cols-2 gap-2">
           <Button onClick={() => rotate(-90)} variant="outline">
+            <Icons.rotateLeft />
             Left
           </Button>
           <Button onClick={() => rotate(90)} variant="outline">
+            <Icons.rotateRight />
             Right
           </Button>
         </div>
@@ -41,6 +55,11 @@ export function TransformPanel() {
               onClick={() => setCrop(centeredCrop(size, value))}
               variant="outline"
             >
+              {/* a small box in the same shape as the crop */}
+              <span
+                className="h-3 border-2 border-current"
+                style={{ aspectRatio: value }}
+              />
               {label}
             </Button>
           ))}
