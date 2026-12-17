@@ -28,7 +28,7 @@ export function UploadDropzone() {
     <>
       <button
         className={`flex h-80 w-[32rem] cursor-pointer flex-col items-center justify-center rounded-lg border-2 border-dashed ${
-          isDragging ? "border-blue-600 bg-blue-50" : "border-gray-300"
+          isDragging ? "border-primary bg-primary/10" : "border-border"
         }`}
         onClick={() => fileInput.current?.click()}
         onDragLeave={() => setIsDragging(false)}
@@ -44,8 +44,12 @@ export function UploadDropzone() {
         type="button"
       >
         <span className="text-lg">Drag and drop a photo here</span>
-        <span className="text-sm text-gray-500">or click to browse</span>
-        {error && <span className="mt-2 text-sm text-red-600">{error}</span>}
+        <span className="text-muted-foreground text-sm">
+          or click to browse
+        </span>
+        {error && (
+          <span className="text-destructive mt-2 text-sm">{error}</span>
+        )}
       </button>
       <input
         accept="image/*"

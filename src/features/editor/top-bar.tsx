@@ -34,7 +34,7 @@ export function TopBar() {
         <Icons.undo className="size-6" />
       </Button>
       <Button disabled={!canRedo} onClick={redo} variant="outline">
-        <Icons.redo className="size-6 text-black" />
+        <Icons.redo className="size-6" />
       </Button>
       <Button
         className="ml-auto"
