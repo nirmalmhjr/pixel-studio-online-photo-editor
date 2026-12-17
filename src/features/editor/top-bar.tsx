@@ -2,6 +2,7 @@
 import { useEffect } from 'react';
 import { useEditorStore } from '@/store/editorStore';
 import { Button } from '@/components/ui/button';
+import { downloadImage } from '@/lib/export';
 
 export function TopBar() {
   const undo = useEditorStore((s) => s.undo);
@@ -24,6 +25,8 @@ export function TopBar() {
     <div className="flex gap-2 border-b p-2">
       <Button onClick={undo} variant="outline" disabled={!canUndo}>Undo</Button>
       <Button onClick={redo} variant="outline" disabled={!canRedo}>Redo</Button>
+      <Button onClick={()=>downloadImage()} variant="outline" className='ml-auto'>Download</Button>
+      
     </div>
   );
 }

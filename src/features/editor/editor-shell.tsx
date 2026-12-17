@@ -21,6 +21,7 @@ export function EditorShell() {
         </main>
         <aside className="w-72 space-y-6 border-l p-4">
           <TransformPanel />
+          <TransformPanel />
           <AdjustPanel />
           <FilterPanel />
         </aside>

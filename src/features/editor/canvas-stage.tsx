@@ -1,5 +1,6 @@
 'use client'
 
+import { stageRef } from '@/lib/stage-ref';
 import { useEditorStore } from '@/store/editorStore'
 import Konva from 'konva';
 import React, { useEffect, useRef } from 'react'
@@ -19,6 +20,7 @@ const PRESET_FILTERS = {
 
 export default function CanvasStage() {
     const {imageSrc, size,rotation,crop, adjustments, filter} = useEditorStore(state => state.present)
+    const select = useEditorStore(state => state.select)
 
     const [img] = useImage(imageSrc ?? '')
     const imageRef=  useRef(null as Konva.Image | null)
@@ -54,10 +56,26 @@ export default function CanvasStage() {
         node.getLayer()?.batchDraw()
     },[img, adjustments, filter , size, crop, rotation])
     
+    useEffect(()=>{
+      stageRef.region ={
+        x: (STAGE_W -boxW * scale) / 2,
+        y: (STAGE_H - boxH * scale) / 2,
+        width: boxW * scale,
+        height : boxH * scale,
+        // brings the output back to the image's real pixel size
+        pixelRatio: 1 / scale
+      }
+    },[boxW, boxH, scale])
   
 
   return (
-    <Stage width={STAGE_W} height={STAGE_H}>
+    <Stage width={STAGE_W} height={STAGE_H}
+        ref={(node)=>{stageRef.stage = node}}
+        onMouseDown={(e)=>{
+          //clicking empyt canvas deselects the current selection
+          if(e.target === e.target.getStage()) select(null)
+        }}
+    >
       <Layer>
         {img && (
          <Group

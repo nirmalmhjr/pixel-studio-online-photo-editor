@@ -1,5 +1,7 @@
 import { create } from "zustand";
-import { Adjustments, CropRect, EditorState, FilterName, INITIAL_EDITOR_STATE } from "../types/editor";
+import { Adjustments, CropRect, EditorState, FilterName, INITIAL_EDITOR_STATE, Layer, StickerLayer, TextLayer } from "../types/editor";
+
+type LayerPatch = Partial<Omit<TextLayer, "id" | "type">> &  Partial<Omit<StickerLayer, "id" | "type">>
 
 type EditorStore = {
     // history of states
@@ -26,6 +28,10 @@ type EditorStore = {
     rotate:(deg: number) => void;
     resize:(width: number, height: number) => void;
     setCrop:(crop: CropRect | null) => void;
+    addLayer:(layer: Layer)=> void;
+    updateLayer:(id:string, patch: LayerPatch) => void;
+    liveLayer:(id:string, patch: LayerPatch) => void;
+    deleteLayer:(id:string) => void;
 };
 
 export const useEditorStore = create((set,get) : EditorStore => ({
@@ -129,6 +135,40 @@ endEdit: () =>
         } : null
     })
   },
-  setCrop:(crop)=> get().commit({...get().present, crop})
+  setCrop:(crop)=> get().commit({...get().present, crop}),
+
+  addLayer:(layer)=>{
+    get().commit({
+        ...get().present,
+        layers:[...get().present.layers, layer]
+    })
+    set({selectedId: layer.id})
+  },
+
+  //one history entry
+  updateLayer:(id, patch)=>{
+    const p = get().present
+    get().commit({
+        ...p,
+        layers: p.layers.map((l) => l.id ===id ? {...l,...patch} : l)
+    })
+  },
+
+// no history entry (use while typing / sliding, between beginEdit and endEdit)
+liveLayer:(id, patch) => set((s)=>({
+     present: {
+        ...s.present,
+        layers: s.present.layers.map((l)=> l.id === id ? {...l, ...patch} : l)
+    }
+})
+),
+ deleteLayer:(id)=> {
+    const p = get().present
+    get().commit({
+        ...p,
+        layers: get().present.layers.filter((l)=>l.id !== id)
+    })
+    set({selectedId: null})
+ }
 
 }));
