@@ -5,7 +5,9 @@ import { useEditorStore } from "@/store/editorStore";
 const CONTROLS = [
   { key: "brightness", label: "Brightness", min: -1, max: 1, step: 0.01 },
   { key: "contrast", label: "Contrast", min: -100, max: 100, step: 1 },
-  { key: "saturation", label: "Saturation", min: -2, max: 10, step: 0.1 },
+  { key: "saturation", label: "Saturation", min: -2, max: 2, step: 0.1 },
+  { key: "hue", label: "Hue", min: 0, max: 359, step: 1 },
+  { key: "blur", label: "Blur", min: 0, max: 4, step: 1 },
 ] as const;
 
 export function AdjustPanel() {

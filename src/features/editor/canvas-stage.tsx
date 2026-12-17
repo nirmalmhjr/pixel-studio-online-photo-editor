@@ -63,6 +63,7 @@ export default function CanvasStage() {
     Konva.Filters.Brightness,
     Konva.Filters.Contrast,
     Konva.Filters.HSL,
+    Konva.Filters.Blur,
     ...canvasFilters(filter),
   ];
 
@@ -119,6 +120,9 @@ export default function CanvasStage() {
               y={STAGE_H / 2}
             >
               <KonvaImage
+                // blur is measured on screen, so it looks the same on small and
+                // large photos (Konva cannot handle a very large radius)
+                blurRadius={Math.min(adjustments.blur / scale, 100)}
                 brightness={1 + adjustments.brightness}
                 contrast={adjustments.contrast}
                 crop={{
@@ -129,6 +133,7 @@ export default function CanvasStage() {
                 }}
                 filters={filters}
                 height={view.height}
+                hue={adjustments.hue}
                 image={img}
                 offsetX={view.width / 2}
                 offsetY={view.height / 2}

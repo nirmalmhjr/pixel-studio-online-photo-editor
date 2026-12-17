@@ -1,9 +1,11 @@
 import type { FilterName } from "../lib/filters";
 
 export interface Adjustments {
+  blur: number; // 0 to 4, default 0
   brightness: number; // -1 to 1, default 0
   contrast: number; // -100 to 100, default 0
-  saturation: number; // -2 to 10, default 0
+  hue: number; // 0 to 359 degrees, default 0
+  saturation: number; // -2 to 2, default 0
 }
 
 export type { FilterName } from "../lib/filters";
@@ -52,6 +54,8 @@ export const DEFAULT_ADJUSTMENTS: Adjustments = {
   brightness: 0,
   contrast: 0,
   saturation: 0,
+  hue: 0,
+  blur: 0,
 };
 
 export const INITIAL_EDITOR_STATE: EditorState = {
