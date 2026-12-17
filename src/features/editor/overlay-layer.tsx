@@ -3,7 +3,15 @@
 import { Layer as KonvaLayer, Text } from "react-konva";
 import { useEditorStore } from "@/store/editorStore";
 
-export function OverlayLayer() {
+interface ClipArea {
+  clipHeight: number;
+  clipWidth: number;
+  clipX: number;
+  clipY: number;
+}
+
+// text and stickers are only visible over the photo, the same as in the download
+export function OverlayLayer(clip: ClipArea) {
   const layers = useEditorStore((s) => s.present.layers);
   const select = useEditorStore((s) => s.select);
   const updateLayer = useEditorStore((s) => s.updateLayer);
@@ -11,7 +19,7 @@ export function OverlayLayer() {
   const selectedId = useEditorStore((s) => s.selectedId);
 
   return (
-    <KonvaLayer>
+    <KonvaLayer {...clip}>
       {layers.map((l) =>
         l.type === "text" ? (
           <Text

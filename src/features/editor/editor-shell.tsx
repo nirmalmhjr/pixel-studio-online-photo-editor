@@ -51,7 +51,7 @@ export function EditorShell() {
           ))}
         </TabsList>
 
-        <main className="flex flex-1 items-center justify-center">
+        <main className="relative flex min-w-0 flex-1 items-center justify-center">
           {hasImage ? <CanvasStage /> : <UploadDropzone />}
         </main>
 
