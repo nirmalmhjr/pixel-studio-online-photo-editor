@@ -1,5 +1,7 @@
 "use client";
 
+import { useEffect } from "react";
+
 import { EmptyState } from "@/components/shared/empty-state";
 import { useHydrated } from "@/hooks/use-hydrated";
 import { useSocialStore } from "@/store/socialStore";
@@ -8,6 +10,16 @@ import { PostCard } from "./post-card";
 export function FeedPage() {
   const hydrated = useHydrated();
   const posts = useSocialStore((s) => s.posts);
+
+  // a shared link like /feed#id: the posts only exist after hydration, which is
+  // too late for the browser to scroll there by itself
+  useEffect(() => {
+    const id = window.location.hash.slice(1);
+    // biome-ignore lint/suspicious/noUnnecessaryConditions: false during server render and hydration
+    if (hydrated && id) {
+      document.querySelector(`#${CSS.escape(id)}`)?.scrollIntoView();
+    }
+  }, [hydrated]);
 
   // biome-ignore lint/suspicious/noUnnecessaryConditions: false during server render and hydration
   if (!hydrated) {
