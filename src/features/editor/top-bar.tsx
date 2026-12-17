@@ -1,6 +1,7 @@
 'use client'
 import { useEffect } from 'react';
-import { useEditorStore } from '@/src/store/editorStore';
+import { useEditorStore } from '@/store/editorStore';
+import { Button } from '@/components/ui/button';
 
 export function TopBar() {
   const undo = useEditorStore((s) => s.undo);
@@ -21,8 +22,8 @@ export function TopBar() {
 
   return (
     <div className="flex gap-2 border-b p-2">
-      <button onClick={undo} disabled={!canUndo}>Undo</button>
-      <button onClick={redo} disabled={!canRedo}>Redo</button>
+      <Button onClick={undo} variant="outline" disabled={!canUndo}>Undo</Button>
+      <Button onClick={redo} variant="outline" disabled={!canRedo}>Redo</Button>
     </div>
   );
 }

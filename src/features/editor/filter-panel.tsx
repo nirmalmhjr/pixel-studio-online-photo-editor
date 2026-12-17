@@ -1,5 +1,6 @@
-import { useEditorStore } from '@/src/store/editorStore';
-import type { FilterName } from '@/src/types/editor';
+import { Button } from '@/components/ui/button';
+import { useEditorStore } from '@/store/editorStore';
+import type { FilterName } from '@/types/editor';
 
 const FILTERS: FilterName[] = ['none', 'grayscale', 'sepia', 'invert'];
 
@@ -10,15 +11,14 @@ export function FilterPanel() {
   return (
     <div className="grid grid-cols-2 gap-2">
       {FILTERS.map((f) => (
-        <button
+        <Button
           key={f}
+          variant={active === f ? 'default' : 'outline'}
           onClick={() => setFilter(f)}
-          className={`rounded border px-3 py-2 text-sm capitalize ${
-            active === f ? 'bg-blue-600 text-white' : 'bg-white'
-          }`}
+          className="capitalize"
         >
           {f}
-        </button>
+        </Button>
       ))}
     </div>
   );

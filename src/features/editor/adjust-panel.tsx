@@ -1,4 +1,5 @@
-import { useEditorStore } from "@/src/store/editorStore";
+import { Slider } from "@/components/ui/slider";
+import { useEditorStore } from "@/store/editorStore";
 
 
 const CONTROLS = [
@@ -12,23 +13,30 @@ export function AdjustPanel() {
     const beginEdit = useEditorStore(state => state.beginEdit)
     const liveAdjustment = useEditorStore(state => state.liveAdjustment)
     const endEdit = useEditorStore(state => state.endEdit)
+    const editBase = useEditorStore(state => state.editBase)
+
+ 
 
     return (
-        <div>
+        <div className="space-y-4">
             {CONTROLS.map((control)=>(
-                <label key={control.key} className="block text-sm">
+               <div key={control.key} className="space-y-2 text-sm">
+                 <span id={`${control.key}-label`} className="block text-sm">
                     {control.label}
-                    <input
-                        type="range"
+                    <Slider
+                        aria-labelledby={`${control.key}-label`}
                         min={control.min}
                         max={control.max}
                         step={control.step}
                         value={adjustments[control.key]}
-                        onPointerDown={beginEdit}
-                        onChange={(e) => liveAdjustment(control.key, Number(e.target.value))}
-                        onPointerUp={endEdit}
+                        onValueChange={(value)=>{
+                            if(!editBase) beginEdit()
+                                liveAdjustment(control.key, Array.isArray(value) ? value[0]: value)
+                        }}
+                        onValueCommitted={endEdit}
                     />
-                    </label>
+                    </span>
+               </div>
             ))}
         </div>
     )

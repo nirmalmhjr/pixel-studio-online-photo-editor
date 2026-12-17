@@ -1,5 +1,5 @@
 'use client'
-import { useEditorStore } from '@/src/store/editorStore';
+import { useEditorStore } from '@/store/editorStore';
 import { TopBar } from './top-bar';
 
 import { AdjustPanel } from './adjust-panel';

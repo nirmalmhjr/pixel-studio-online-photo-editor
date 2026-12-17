@@ -1,6 +1,6 @@
 'use client'
 import { useRef, useState } from 'react';
-import { useEditorStore } from '@/src/store/editorStore';
+import { useEditorStore } from '@/store/editorStore';
 
 export function UploadDropzone() {
   const [isDragging, setIsDragging] = useState(false);

@@ -1,6 +1,6 @@
 'use client'
 
-import { useEditorStore } from '@/src/store/editorStore'
+import { useEditorStore } from '@/store/editorStore'
 import Konva from 'konva';
 import React, { useEffect, useRef } from 'react'
 import { Layer, Stage, Image as KonvaImage } from 'react-konva';
