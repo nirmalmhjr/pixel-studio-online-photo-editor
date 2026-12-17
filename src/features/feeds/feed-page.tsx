@@ -1,6 +1,6 @@
 "use client";
 
-import Link from "next/link";
+import { EmptyState } from "@/components/shared/empty-state";
 import { useHydrated } from "@/hooks/use-hydrated";
 import { useSocialStore } from "@/store/socialStore";
 import { PostCard } from "./post-card";
@@ -19,12 +19,10 @@ export function FeedPage() {
       <h1 className="text-xl font-semibold">Feed</h1>
 
       {posts.length === 0 ? (
-        <div className="rounded-lg border border-dashed p-10 text-center">
-          <p className="mb-2">No posts yet.</p>
-          <Link className="text-sm underline" href="/">
-            Edit a photo and publish it
-          </Link>
-        </div>
+        <EmptyState
+          text="Edit a photo and publish it to see it here."
+          title="No posts yet"
+        />
       ) : (
         posts.map((p) => <PostCard key={p.id} post={p} />)
       )}

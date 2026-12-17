@@ -2,6 +2,8 @@
 
 import Image from "next/image";
 import Link from "next/link";
+import { EmptyState } from "@/components/shared/empty-state";
+import { Icons } from "@/components/shared/icons";
 import { useHydrated } from "@/hooks/use-hydrated";
 import { CURRENT_USER } from "@/lib/users";
 import { useSocialStore } from "@/store/socialStore";
@@ -20,36 +22,50 @@ export function ProfilePage() {
 
   return (
     <main className="mx-auto w-full max-w-3xl space-y-6 p-4">
-      <header className="flex items-center gap-4">
-        <div className="bg-muted flex size-16 items-center justify-center rounded-full text-2xl font-medium">
+      <header className="bg-card flex items-center gap-4 rounded-xl border p-5">
+        <div className="bg-primary text-primary-foreground flex size-16 items-center justify-center rounded-full text-2xl font-medium">
           {CURRENT_USER.avatar}
         </div>
         <div>
           <h1 className="text-xl font-semibold">{CURRENT_USER.name}</h1>
           <p className="text-muted-foreground text-sm">
-            {posts.length} posts · {totalLikes} likes
+            {posts.length} {posts.length === 1 ? "post" : "posts"} ·{" "}
+            {totalLikes} {totalLikes === 1 ? "like" : "likes"}
           </p>
         </div>
       </header>
 
       {posts.length === 0 ? (
-        <div className="rounded-lg border border-dashed p-10 text-center">
-          <p className="mb-2">You have not published anything yet.</p>
-          <Link className="text-sm underline" href="/">
-            Go to the editor
-          </Link>
-        </div>
+        <EmptyState
+          text="Photos you publish will show up on your profile."
+          title="Nothing published yet"
+        />
       ) : (
         <div className="grid grid-cols-3 gap-2">
           {posts.map((p) => (
-            <Link href={`/feed#${p.id}`} key={p.id}>
+            <Link
+              className="group relative overflow-hidden rounded-lg"
+              href={`/feed#${p.id}`}
+              key={p.id}
+            >
               <Image
                 alt={p.caption || "Published photo"}
-                className="aspect-square w-full rounded-md object-cover"
+                className="aspect-square w-full object-cover"
                 height={1080}
                 src={p.imageSrc}
                 width={1080}
               />
+              {/* likes and comments, shown on hover or keyboard focus */}
+              <span className="absolute inset-0 flex items-center justify-center gap-4 bg-black/60 text-sm font-medium text-white opacity-0 transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100">
+                <span className="flex items-center gap-1">
+                  <Icons.heart className="size-4" />
+                  {p.likedBy.length}
+                </span>
+                <span className="flex items-center gap-1">
+                  <Icons.messageCircle className="size-4" />
+                  {p.comments.length}
+                </span>
+              </span>
             </Link>
           ))}
         </div>

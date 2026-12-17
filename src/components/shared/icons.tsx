@@ -2,6 +2,7 @@ import {
   Blend,
   Crop,
   Heart,
+  Image,
   Layers,
   MessageCircle,
   Redo,
@@ -28,4 +29,5 @@ export const Icons = {
   sliders: SlidersHorizontal,
   blend: Blend,
   layers: Layers,
+  image: Image,
 };

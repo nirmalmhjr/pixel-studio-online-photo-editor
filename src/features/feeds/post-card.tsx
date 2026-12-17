@@ -50,14 +50,21 @@ export function PostCard({ post }: { post: Post }) {
   };
 
   return (
-    <article className="bg-card overflow-hidden rounded-lg border" id={post.id}>
+    <article
+      className="bg-card overflow-hidden rounded-xl border shadow-lg"
+      id={post.id}
+    >
       <header className="flex items-center gap-3 p-3">
-        <div className="bg-muted flex size-8 items-center justify-center rounded-full text-sm font-medium">
+        <div className="bg-primary text-primary-foreground flex size-8 items-center justify-center rounded-full text-sm font-medium">
           {author.avatar}
         </div>
         <span className="text-sm font-medium">{author.name}</span>
         <span className="text-muted-foreground ml-auto text-xs">
-          {new Date(post.createdAt).toLocaleDateString()}
+          {new Date(post.createdAt).toLocaleDateString(undefined, {
+            day: "numeric",
+            month: "short",
+            year: "numeric",
+          })}
         </span>
       </header>
 
