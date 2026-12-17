@@ -51,11 +51,7 @@ export function EditorShell() {
           ))}
         </TabsList>
 
-        <main className="relative flex min-w-0 flex-1 items-center justify-center">
-          {hasImage ? <CanvasStage /> : <UploadDropzone />}
-        </main>
-
-        <aside className="w-80 overflow-y-auto border-l p-4">
+        <aside className="w-80 overflow-y-auto border-r p-4">
           {TOOLS.map(({ value, label, Panel }) => (
             <TabsContent className="space-y-4" key={value} value={value}>
               <h2 className="text-base font-semibold">{label}</h2>
@@ -63,6 +59,10 @@ export function EditorShell() {
             </TabsContent>
           ))}
         </aside>
+
+        <main className="relative flex min-w-0 flex-1 items-center justify-center">
+          {hasImage ? <CanvasStage /> : <UploadDropzone />}
+        </main>
       </Tabs>
     </div>
   );
