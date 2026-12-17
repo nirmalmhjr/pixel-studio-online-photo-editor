@@ -3,23 +3,23 @@ import Image from "next/image";
 import { useState } from "react";
 import { ConfirmDialog } from "@/components/shared/confirm-dialog";
 import { Icons } from "@/components/shared/icons";
+import { UserAvatar } from "@/components/shared/user-avatar";
 import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
 import { CURRENT_USER, getUser } from "@/lib/users";
 import { useSocialStore } from "@/store/socialStore";
 import type { Post } from "@/types/social";
+import { CommentSection } from "./comment-section";
 
 export function PostCard({ post }: { post: Post }) {
   const toggleLike = useSocialStore((s) => s.toggleLike);
-  const addComment = useSocialStore((s) => s.addComment);
   const removePost = useSocialStore((s) => s.removePost);
 
   const [showComments, setShowComments] = useState(false);
-  const [text, setText] = useState("");
   const [shareMsg, setShareMsg] = useState("");
   const [confirmDelete, setConfirmDelete] = useState(false);
 
   const author = getUser(post.userId);
+  const [latest] = post.comments;
   const liked = post.likedBy.includes(CURRENT_USER.id);
 
   const handleShare = async () => {
@@ -41,25 +41,13 @@ export function PostCard({ post }: { post: Post }) {
     setTimeout(() => setShareMsg(""), 2000);
   };
 
-  const submitComment = (e: React.FormEvent) => {
-    e.preventDefault();
-    const value = text.trim();
-    if (!value) {
-      return;
-    }
-    addComment(post.id, value);
-    setText("");
-  };
-
   return (
     <article
       className="bg-card overflow-hidden rounded-xl border shadow-lg"
       id={post.id}
     >
       <header className="flex items-center gap-3 p-3">
-        <div className="bg-primary text-primary-foreground flex size-8 items-center justify-center rounded-full text-sm font-medium overflow-hidden">
-          <Image src={author.avatar} alt={author.name} width={32} height={32} />
-        </div>
+        <UserAvatar user={author} />
         <span className="text-sm font-medium">{author.name}</span>
         <span className="text-muted-foreground ml-auto text-xs">
           {new Date(post.createdAt).toLocaleDateString(undefined, {
@@ -119,29 +107,26 @@ export function PostCard({ post }: { post: Post }) {
           </p>
         )}
 
-        {showComments && (
-          <div className="space-y-2 border-t pt-2">
-            {post.comments.length === 0 && (
-              <p className="text-muted-foreground text-sm">No comments yet</p>
+        {/* closed: show the latest comment so the post does not look empty */}
+        {!showComments && latest && (
+          <button
+            className="block w-full cursor-pointer space-y-1 text-left text-sm"
+            onClick={() => setShowComments(true)}
+            type="button"
+          >
+            {post.comments.length > 1 && (
+              <span className="text-muted-foreground block">
+                View all {post.comments.length} comments
+              </span>
             )}
-            {post.comments.map((c) => (
-              <p className="text-sm" key={c.id}>
-                <span className="font-medium">{getUser(c.userId).name}</span>{" "}
-                {c.text}
-              </p>
-            ))}
-            <form className="flex gap-2" onSubmit={submitComment}>
-              <Input
-                onChange={(e) => setText(e.target.value)}
-                placeholder="Add a comment..."
-                value={text}
-              />
-              <Button disabled={!text.trim()} type="submit">
-                Post
-              </Button>
-            </form>
-          </div>
+            <span className="line-clamp-2">
+              <span className="font-medium">{getUser(latest.userId).name}</span>{" "}
+              {latest.text}
+            </span>
+          </button>
         )}
+
+        {showComments && <CommentSection post={post} />}
       </div>
 
       <ConfirmDialog
