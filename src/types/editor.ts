@@ -1,50 +1,50 @@
-export type Adjustments = {
+export interface Adjustments {
   brightness: number; // -1 to 1, default 0
-  contrast: number;   // -100 to 100, default 0
+  contrast: number; // -100 to 100, default 0
   saturation: number; // -2 to 10, default 0
-};
+}
 
-export type FilterName = 'none' | 'grayscale' | 'sepia' | 'invert';
+export type FilterName = "none" | "grayscale" | "sepia" | "invert";
 
-export type TextLayer = {
-  id: string;
-  type: 'text';
-  text: string;
-  x: number;
-  y: number;
-  fontSize: number;
+export interface TextLayer {
   fill: string;
-  rotation: number;
-};
-
-export type StickerLayer = {
+  fontSize: number;
   id: string;
-  type: 'sticker';
-  src: string;
+  rotation: number;
+  text: string;
+  type: "text";
   x: number;
   y: number;
-  scale: number;
+}
+
+export interface StickerLayer {
+  id: string;
   rotation: number;
-};
+  scale: number;
+  src: string;
+  type: "sticker";
+  x: number;
+  y: number;
+}
 
 export type Layer = TextLayer | StickerLayer;
 
-export type CropRect = {
+export interface CropRect {
+  height: number;
+  width: number;
   x: number;
   y: number;
-  width: number;
-  height: number;
-};
+}
 
-export type EditorState = {
-  imageSrc: string | null;
-  size: { width: number; height: number };
-  rotation: number; // 0, 90, 180, 270
-  crop: CropRect | null;
+export interface EditorState {
   adjustments: Adjustments;
+  crop: CropRect | null;
   filter: FilterName;
+  imageSrc: string | null;
   layers: Layer[];
-};
+  rotation: number; // 0, 90, 180, 270
+  size: { width: number; height: number };
+}
 
 export const DEFAULT_ADJUSTMENTS: Adjustments = {
   brightness: 0,
@@ -58,6 +58,6 @@ export const INITIAL_EDITOR_STATE: EditorState = {
   rotation: 0,
   crop: null,
   adjustments: DEFAULT_ADJUSTMENTS,
-  filter: 'none',
+  filter: "none",
   layers: [],
 };

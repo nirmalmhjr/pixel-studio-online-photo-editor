@@ -1,78 +1,103 @@
-'use client'
-import { useState } from 'react'
-import { Button } from '@/components/ui/button'
-import { Input } from '@/components/ui/input'
-import { useSocialStore } from '@/store/socialStore'
-import { CURRENT_USER, getUser } from '@/lib/users'
-import type { Post } from '@/types/social'
-import { Icons } from '@/components/shared/icons'
+"use client";
+import Image from "next/image";
+import { useState } from "react";
+import { Icons } from "@/components/shared/icons";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { CURRENT_USER, getUser } from "@/lib/users";
+import { useSocialStore } from "@/store/socialStore";
+import type { Post } from "@/types/social";
 
 export function PostCard({ post }: { post: Post }) {
-  const toggleLike = useSocialStore((s) => s.toggleLike)
-  const addComment = useSocialStore((s) => s.addComment)
-  const removePost = useSocialStore((s) => s.removePost)
+  const toggleLike = useSocialStore((s) => s.toggleLike);
+  const addComment = useSocialStore((s) => s.addComment);
+  const removePost = useSocialStore((s) => s.removePost);
 
-  const [showComments, setShowComments] = useState(false)
-  const [text, setText] = useState('')
-  const [shareMsg, setShareMsg] = useState('')
+  const [showComments, setShowComments] = useState(false);
+  const [text, setText] = useState("");
+  const [shareMsg, setShareMsg] = useState("");
 
-  const author = getUser(post.userId)
-  const liked = post.likedBy.includes(CURRENT_USER.id)
+  const author = getUser(post.userId);
+  const liked = post.likedBy.includes(CURRENT_USER.id);
 
   const handleShare = async () => {
-    const url = `${window.location.origin}/feed#${post.id}`
+    const url = `${window.location.origin}/feed#${post.id}`;
     if (navigator.share) {
       try {
-        await navigator.share({ title: 'PixelStudio', text: post.caption, url })
-        return
+        await navigator.share({
+          title: "PixelStudio",
+          text: post.caption,
+          url,
+        });
+        return;
       } catch {
         // user cancelled: fall through to copy
       }
     }
-    await navigator.clipboard.writeText(url)
-    setShareMsg('Link copied')
-    setTimeout(() => setShareMsg(''), 2000)
-  }
+    await navigator.clipboard.writeText(url);
+    setShareMsg("Link copied");
+    setTimeout(() => setShareMsg(""), 2000);
+  };
 
   const submitComment = (e: React.FormEvent) => {
-    e.preventDefault()
-    const value = text.trim()
-    if (!value) return
-    addComment(post.id, value)
-    setText('')
-  }
+    e.preventDefault();
+    const value = text.trim();
+    if (!value) {
+      return;
+    }
+    addComment(post.id, value);
+    setText("");
+  };
 
   return (
-    <article id={post.id} className="overflow-hidden rounded-lg border bg-card">
+    <article className="bg-card overflow-hidden rounded-lg border" id={post.id}>
       <header className="flex items-center gap-3 p-3">
-        <div className="flex size-8 items-center justify-center rounded-full bg-muted text-sm font-medium">
+        <div className="bg-muted flex size-8 items-center justify-center rounded-full text-sm font-medium">
           {author.avatar}
         </div>
         <span className="text-sm font-medium">{author.name}</span>
-        <span className="ml-auto text-xs text-muted-foreground">
+        <span className="text-muted-foreground ml-auto text-xs">
           {new Date(post.createdAt).toLocaleDateString()}
         </span>
       </header>
 
-      {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img src={post.imageSrc} alt={post.caption || 'Published photo'} className="w-full" />
+      <Image
+        alt={post.caption || "Published photo"}
+        className="h-auto w-full"
+        height={1080}
+        src={post.imageSrc}
+        width={1080}
+      />
 
       <div className="space-y-2 p-3">
         <div className="flex items-center gap-1">
-          <Button variant="ghost" size="sm" onClick={() => toggleLike(post.id)}>
-            <Icons.heart className={liked ? 'size-5 fill-red-500 text-red-500' : 'size-5'} />
+          <Button onClick={() => toggleLike(post.id)} size="sm" variant="ghost">
+            <Icons.heart
+              className={liked ? "size-5 fill-red-500 text-red-500" : "size-5"}
+            />
             {post.likedBy.length}
           </Button>
-          <Button variant="ghost" size="sm" onClick={() => setShowComments((v) => !v)}>
+          <Button
+            onClick={() => setShowComments((v) => !v)}
+            size="sm"
+            variant="ghost"
+          >
             <Icons.messageCircle className="size-5" />
             {post.comments.length}
           </Button>
-          <Button variant="ghost" size="sm" onClick={handleShare}>
+          <Button onClick={handleShare} size="sm" variant="ghost">
             <Icons.share2 className="size-5" />
           </Button>
-          {shareMsg && <span className="text-xs text-muted-foreground">{shareMsg}</span>}
+          {shareMsg && (
+            <span className="text-muted-foreground text-xs">{shareMsg}</span>
+          )}
           {post.userId === CURRENT_USER.id && (
-            <Button variant="ghost" size="sm" className="ml-auto" onClick={() => removePost(post.id)}>
+            <Button
+              className="ml-auto"
+              onClick={() => removePost(post.id)}
+              size="sm"
+              variant="ghost"
+            >
               <Icons.trash2 className="size-5" />
             </Button>
           )}
@@ -87,20 +112,27 @@ export function PostCard({ post }: { post: Post }) {
         {showComments && (
           <div className="space-y-2 border-t pt-2">
             {post.comments.length === 0 && (
-              <p className="text-sm text-muted-foreground">No comments yet</p>
+              <p className="text-muted-foreground text-sm">No comments yet</p>
             )}
             {post.comments.map((c) => (
-              <p key={c.id} className="text-sm">
-                <span className="font-medium">{getUser(c.userId).name}</span> {c.text}
+              <p className="text-sm" key={c.id}>
+                <span className="font-medium">{getUser(c.userId).name}</span>{" "}
+                {c.text}
               </p>
             ))}
-            <form onSubmit={submitComment} className="flex gap-2">
-              <Input placeholder="Add a comment..." value={text} onChange={(e) => setText(e.target.value)} />
-              <Button type="submit" disabled={!text.trim()}>Post</Button>
+            <form className="flex gap-2" onSubmit={submitComment}>
+              <Input
+                onChange={(e) => setText(e.target.value)}
+                placeholder="Add a comment..."
+                value={text}
+              />
+              <Button disabled={!text.trim()} type="submit">
+                Post
+              </Button>
             </form>
           </div>
         )}
       </div>
     </article>
-  )
+  );
 }

@@ -1,5 +1,5 @@
-import { ProfilePage } from "@/features/profile/profile-page"
+import { ProfilePage } from "@/features/profile/profile-page";
 
 export default function page() {
-    return <ProfilePage />
+  return <ProfilePage />;
 }

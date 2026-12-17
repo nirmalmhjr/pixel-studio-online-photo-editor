@@ -1,46 +1,60 @@
-'use client'
-import { useEditorStore } from '@/store/editorStore';
-import { TopBar } from './top-bar';
+"use client";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { useEditorStore } from "@/store/editorStore";
 
-import { AdjustPanel } from './adjust-panel';
-import { FilterPanel } from './filter-panel';
-import CanvasStage from './canvas-stage';
-import { UploadDropzone } from './upload-dropzone';
-import { TransformPanel } from './transform-panel';
-import { LayersPanel } from './layers-panel';
-import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
+import { AdjustPanel } from "./adjust-panel";
+import CanvasStage from "./canvas-stage";
+import { FilterPanel } from "./filter-panel";
+import { LayersPanel } from "./layers-panel";
+import { TopBar } from "./top-bar";
+import { TransformPanel } from "./transform-panel";
+import { UploadDropzone } from "./upload-dropzone";
 
 export function EditorShell() {
   const hasImage = useEditorStore((s) => s.present.imageSrc !== null);
 
+  return (
+    <div className="flex h-[calc(100vh-3rem)] flex-col">
+      <TopBar />
+      <div className="flex min-h-0 flex-1">
+        <aside className="w-16 border-r p-2">{/* tool rail, later */}</aside>
 
-   return (
-  <div className="flex h-screen flex-col">
-    <TopBar />
-    <div className="flex min-h-0 flex-1">
-      <aside className="w-16 border-r p-2">{/* tool rail, later */}</aside>
+        <main className="flex flex-1 items-center justify-center">
+          {hasImage ? <CanvasStage /> : <UploadDropzone />}
+        </main>
 
-      <main className="flex flex-1 items-center justify-center">
-        {hasImage ? <CanvasStage /> : <UploadDropzone />}
-      </main>
+        <aside className="w-80 overflow-y-auto border-l p-4">
+          <Tabs defaultValue="transform">
+            <TabsList className="w-full">
+              <TabsTrigger className="text-xs" value="transform">
+                Transform
+              </TabsTrigger>
+              <TabsTrigger className="text-xs" value="adjust">
+                Adjust
+              </TabsTrigger>
+              <TabsTrigger className="text-xs" value="filters">
+                Filters
+              </TabsTrigger>
+              <TabsTrigger className="text-xs" value="layers">
+                Layers
+              </TabsTrigger>
+            </TabsList>
 
-      <aside className="w-80 overflow-y-auto border-l p-4">
-        <Tabs defaultValue="transform">
-          <TabsList className="w-full">
-            <TabsTrigger value="transform" className="text-xs">Transform</TabsTrigger>
-            <TabsTrigger value="adjust" className="text-xs">Adjust</TabsTrigger>
-            <TabsTrigger value="filters" className="text-xs">Filters</TabsTrigger>
-            <TabsTrigger value="layers" className="text-xs">Layers</TabsTrigger>
-          </TabsList>
-
-          <TabsContent value="transform" className="pt-4"><TransformPanel /></TabsContent>
-          <TabsContent value="adjust" className="pt-4"><AdjustPanel /></TabsContent>
-          <TabsContent value="filters" className="pt-4"><FilterPanel /></TabsContent>
-          <TabsContent value="layers" className="pt-4"><LayersPanel /></TabsContent>
-        </Tabs>
-      </aside>
+            <TabsContent className="pt-4" value="transform">
+              <TransformPanel />
+            </TabsContent>
+            <TabsContent className="pt-4" value="adjust">
+              <AdjustPanel />
+            </TabsContent>
+            <TabsContent className="pt-4" value="filters">
+              <FilterPanel />
+            </TabsContent>
+            <TabsContent className="pt-4" value="layers">
+              <LayersPanel />
+            </TabsContent>
+          </Tabs>
+        </aside>
+      </div>
     </div>
-  </div>
-);
-
+  );
 }

@@ -3,12 +3,12 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
-    "dev": "next dev",
     "build": "next build",
-    "start": "next start",
-    "lint": "eslint",
     "check": "ultracite check",
-    "lint:fix": "ultracite fix"
+    "dev": "next dev",
+    "lint": "eslint",
+    "lint:fix": "ultracite fix",
+    "start": "next start"
   },
   "dependencies": {
     "@base-ui/react": "^1.9.0",

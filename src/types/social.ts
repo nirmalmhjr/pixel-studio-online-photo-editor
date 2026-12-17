@@ -1,22 +1,22 @@
-export type User = {
+export interface User {
+  avatar: string;
   id: string;
   name: string;
-  avatar: string;
-};
+}
 
-export type Comment = {
-  id: string;
-  userId: string;
-  text: string;
+export interface Comment {
   createdAt: number;
-};
-
-export type Post = {
   id: string;
+  text: string;
   userId: string;
-  imageSrc: string;
+}
+
+export interface Post {
   caption: string;
-  likedBy: string[]; // user ids, so one like per user
   comments: Comment[];
   createdAt: number;
-};
+  id: string;
+  imageSrc: string;
+  likedBy: string[]; // user ids, so one like per user
+  userId: string;
+}

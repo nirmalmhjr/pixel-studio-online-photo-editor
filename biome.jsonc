@@ -4,5 +4,13 @@
     "ultracite/biome/core",
     "ultracite/biome/react",
     "ultracite/biome/next"
-  ]
+  ],
+  "linter": {
+    "rules": {
+      "performance": { "noJsxPropsBind": "off" },
+      "correctness": { "useImageSize": "off" },
+      "suspicious": { "noLeakedRender": "off" },
+      "style": { "useFilenamingConvention": "off" }
+    }
+  }
 }
