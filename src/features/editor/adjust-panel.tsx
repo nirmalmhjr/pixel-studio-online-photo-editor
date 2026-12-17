@@ -30,8 +30,8 @@ export function AdjustPanel() {
                         step={control.step}
                         value={adjustments[control.key]}
                         onValueChange={(value)=>{
-                            if(!editBase) beginEdit()
-                                liveAdjustment(control.key, Array.isArray(value) ? value[0]: value)
+                            beginEdit()
+                            liveAdjustment(control.key, Array.isArray(value) ? value[0]: value)
                         }}
                         onValueCommitted={endEdit}
                     />

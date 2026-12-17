@@ -1,5 +1,5 @@
 import { create } from "zustand";
-import { Adjustments, EditorState, FilterName, INITIAL_EDITOR_STATE } from "../types/editor";
+import { Adjustments, CropRect, EditorState, FilterName, INITIAL_EDITOR_STATE } from "../types/editor";
 
 type EditorStore = {
     // history of states
@@ -23,6 +23,9 @@ type EditorStore = {
     beginEdit:() => void;
     endEdit:() => void;
     setFilter:(f: FilterName) => void;
+    rotate:(deg: number) => void;
+    resize:(width: number, height: number) => void;
+    setCrop:(crop: CropRect | null) => void;
 };
 
 export const useEditorStore = create((set,get) : EditorStore => ({
@@ -83,7 +86,7 @@ export const useEditorStore = create((set,get) : EditorStore => ({
     setActiveTool: (tool) => set({activeTool: tool}),
     select: (id)=> set({selectedId: id}),
 
-    beginEdit: () => set((s) => ({ editBase: s.present })),
+    beginEdit: () => set((s) => (s.editBase ? s : {editBase: s.present} )),
 
     liveAdjustment:(key, value) =>set((s)=>({
         present:{
@@ -102,4 +105,30 @@ endEdit: () =>
   ),
 
   setFilter: (f) => get().commit({...get().present, filter: f}),
+  rotate: (deg)=>{
+    const p = get().present
+    get().commit({...p, rotation:(p.rotation + deg + 360) % 360})
+  },
+
+  resize:(width, height)=>{
+    const p = get().present
+    if(!p.size.width || !p.size.height) return
+
+    const kx = width / p.size.width
+    const ky = height /p.size.height
+
+    get().commit({
+        ...p,
+        size:{width, height},
+        //crop lives in the  size-space, so sale it with tht eimage
+        crop: p.crop ? {
+            x: p.crop.x * kx, 
+            y: p.crop.y * ky,
+            width: p.crop.width * kx,
+            height: p.crop.height * ky
+        } : null
+    })
+  },
+  setCrop:(crop)=> get().commit({...get().present, crop})
+
 }));

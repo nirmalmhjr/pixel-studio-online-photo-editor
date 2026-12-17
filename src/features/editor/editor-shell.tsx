@@ -6,6 +6,7 @@ import { AdjustPanel } from './adjust-panel';
 import { FilterPanel } from './filter-panel';
 import CanvasStage from './canvas-stage';
 import { UploadDropzone } from './upload-dropzone';
+import { TransformPanel } from './transform-panel';
 
 export function EditorShell() {
   const hasImage = useEditorStore((s) => s.present.imageSrc !== null);
@@ -19,6 +20,7 @@ export function EditorShell() {
           {hasImage ? <CanvasStage /> : <UploadDropzone />}
         </main>
         <aside className="w-72 space-y-6 border-l p-4">
+          <TransformPanel />
           <AdjustPanel />
           <FilterPanel />
         </aside>

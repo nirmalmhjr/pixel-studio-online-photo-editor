@@ -3,7 +3,7 @@
 import { useEditorStore } from '@/store/editorStore'
 import Konva from 'konva';
 import React, { useEffect, useRef } from 'react'
-import { Layer, Stage, Image as KonvaImage } from 'react-konva';
+import { Layer, Stage, Image as KonvaImage, Group } from 'react-konva';
 import useImage from 'use-image';
 
 
@@ -18,13 +18,25 @@ const PRESET_FILTERS = {
 };
 
 export default function CanvasStage() {
-    const {imageSrc, size,rotation, adjustments, filter} = useEditorStore(state => state.present)
+    const {imageSrc, size,rotation,crop, adjustments, filter} = useEditorStore(state => state.present)
 
     const [img] = useImage(imageSrc ?? '')
     const imageRef=  useRef(null as Konva.Image | null)
 
+    //visible part of image in size-space
+    const view = crop ?? {x:0, y:0, width:size.width, height:size.height}
+
+    //at 90/270 degrees, we need to swap width and height
+    const turned = rotation % 180 !== 0
+    const boxW = turned ? view.height : view.width
+    const boxH = turned ? view.width : view.height
     // scale so the image fits the stage, keeping its aspect ratio
-    const scale = size.width && size.height ? Math.min(STAGE_W / size.width, STAGE_H / size.height) : 1
+    const scale = boxW && boxH ? Math.min(STAGE_W / boxW, STAGE_H / boxH) : 1
+
+    // convert size-space to real pixels of the laoded image
+    const kx = img && size.width ? img.naturalWidth / size.width : 1
+    const ky = img && size.height ? img.naturalHeight / size.height : 1
+
 
     const filters = [
         Konva.Filters.Brightness,
@@ -40,7 +52,7 @@ export default function CanvasStage() {
         if(!node || !img) return
         node.cache()
         node.getLayer()?.batchDraw()
-    },[img, adjustments, filter , size])
+    },[img, adjustments, filter , size, crop, rotation])
     
   
 
@@ -48,20 +60,32 @@ export default function CanvasStage() {
     <Stage width={STAGE_W} height={STAGE_H}>
       <Layer>
         {img && (
+         <Group
+         x={STAGE_W / 2}
+         y={STAGE_H / 2}
+         rotation={rotation}
+         scaleX={scale}
+         scaleY={scale}
+         >
           <KonvaImage
             ref={imageRef}
             image={img}
-            width={size.width}
-            height={size.height}
+            width={view.width}
+            height={view.height}
+            offsetX={view.width / 2}
+            offsetY={view.height / 2}
+            crop={{
+              x: view.x * kx,
+              y: view.y * ky,
+              width: view.width * kx,
+              height: view.height * ky,
+            }}
             filters={filters}
             brightness={1 + adjustments.brightness}
             contrast={adjustments.contrast}
             saturation={adjustments.saturation}
-            x={(STAGE_W - size.width * scale) / 2}
-            y={(STAGE_H - size.height * scale) / 2}
-            scaleX={scale}
-            scaleY={scale}
           />
+         </Group>
         )}
       </Layer>
     </Stage>
