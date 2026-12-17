@@ -1,6 +1,8 @@
 "use client";
 
-import { Layer as KonvaLayer, Text } from "react-konva";
+import type { ComponentProps } from "react";
+import { Image as KonvaImage, Layer as KonvaLayer, Text } from "react-konva";
+import useImage from "use-image";
 import { useEditorStore } from "@/store/editorStore";
 
 interface ClipArea {
@@ -8,6 +10,15 @@ interface ClipArea {
   clipWidth: number;
   clipX: number;
   clipY: number;
+}
+
+// useImage is a hook, so each sticker needs its own component
+function StickerImage({
+  src,
+  ...props
+}: Partial<ComponentProps<typeof KonvaImage>> & { src: string }) {
+  const [image] = useImage(src);
+  return <KonvaImage {...props} image={image} />;
 }
 
 // text and stickers are only visible over the photo, the same as in the download
@@ -42,9 +53,9 @@ export function OverlayLayer(clip: ClipArea) {
             y={l.y}
           />
         ) : (
-          <Text
+          <StickerImage
             draggable
-            fontSize={64 * l.scale}
+            height={64 * l.scale}
             key={l.id}
             onClick={() => select(l.id)}
             onDragEnd={(e) =>
@@ -56,7 +67,8 @@ export function OverlayLayer(clip: ClipArea) {
             shadowBlur={12}
             shadowColor="#2563eb"
             shadowEnabled={l.id === selectedId}
-            text={l.src}
+            src={l.src}
+            width={64 * l.scale}
             x={l.x}
             y={l.y}
           />

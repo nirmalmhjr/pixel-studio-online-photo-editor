@@ -1,11 +1,41 @@
 "use client";
+import Image from "next/image";
 import { useEffect } from "react";
 import { LabeledSlider } from "@/components/shared/labeled-slider";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { useEditorStore } from "@/store/editorStore";
 
-const STICKERS = ["😀", "😎", "🔥", "❤️", "⭐", "🎉", "🌈", "🐶"];
+// Microsoft Fluent Emoji (MIT), see public/stickers/LICENSE
+const STICKERS = [
+  "grinning_face",
+  "smiling_face_with_sunglasses",
+  "fire",
+  "red_heart",
+  "star",
+  "party_popper",
+  "rainbow",
+  "dog_face",
+  "sparkles",
+  "crown",
+  "rocket",
+  "balloon",
+  "birthday_cake",
+  "wrapped_gift",
+  "trophy",
+  "cat_face",
+  "unicorn",
+  "panda",
+  "butterfly",
+  "cherry_blossom",
+  "sunflower",
+  "pizza",
+  "hot_beverage",
+  "camera",
+].map((id) => ({
+  name: id.replaceAll("_", " "),
+  src: `/stickers/${id}_3d.png`,
+}));
 
 export function LayersPanel() {
   const layers = useEditorStore((s) => s.present.layers);
@@ -62,14 +92,16 @@ export function LayersPanel() {
       <section className="space-y-2">
         <h3 className="text-sm font-medium">Stickers</h3>
         <div className="grid grid-cols-4 gap-2">
-          {STICKERS.map((s) => (
+          {STICKERS.map(({ name, src }) => (
             <Button
-              key={s}
+              aria-label={`Add ${name} sticker`}
+              className="aspect-square h-auto p-1"
+              key={src}
               onClick={() =>
                 addLayer({
                   id: crypto.randomUUID(),
                   type: "sticker",
-                  src: s,
+                  src,
                   x: 360,
                   y: 220,
                   scale: 1,
@@ -78,7 +110,7 @@ export function LayersPanel() {
               }
               variant="outline"
             >
-              {s}
+              <Image alt="" height={48} src={src} width={48} />
             </Button>
           ))}
         </div>
@@ -101,7 +133,11 @@ export function LayersPanel() {
               onClick={() => select(l.id)}
               type="button"
             >
-              {l.type === "text" ? l.text || "(empty text)" : l.src}
+              {l.type === "text" ? (
+                l.text || "(empty text)"
+              ) : (
+                <Image alt="sticker" height={24} src={l.src} width={24} />
+              )}
             </button>
             <Button onClick={() => deleteLayer(l.id)} size="sm" variant="ghost">
               Remove
