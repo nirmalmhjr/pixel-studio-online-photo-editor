@@ -8,6 +8,8 @@ export function OverlayLayer(){
     const select = useEditorStore(s => s.select)
     const updateLayer = useEditorStore(s => s.updateLayer)
 
+    const selectedId = useEditorStore(s => s.selectedId)
+
     return(
         <KonvaLayer>
             {
@@ -26,6 +28,9 @@ export function OverlayLayer(){
                         onTap={() => select(l.id)}
                         onDragStart={() => select(l.id)}
                         onDragEnd={(e)=> updateLayer(l.id,{ x: e.target.x(), y:e.target.y()})}
+                        shadowColor="#2563eb"
+                        shadowBlur={12}
+                        shadowEnabled={l.id === selectedId}
                         />
                     ):(
                         <Text
@@ -40,6 +45,9 @@ export function OverlayLayer(){
                             onTap={() => select(l.id)}
                             onDragStart={() => select(l.id)}
                             onDragEnd={(e) => updateLayer(l.id, { x: e.target.x(), y: e.target.y() })}
+                            shadowColor="#2563eb"
+                            shadowBlur={12}
+                            shadowEnabled={l.id === selectedId}
                         />
                     )
                 ))

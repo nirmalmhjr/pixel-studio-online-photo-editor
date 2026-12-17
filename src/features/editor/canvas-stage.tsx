@@ -6,6 +6,7 @@ import Konva from 'konva';
 import React, { useEffect, useRef } from 'react'
 import { Layer, Stage, Image as KonvaImage, Group } from 'react-konva';
 import useImage from 'use-image';
+import { OverlayLayer } from './overlay-layer';
 
 
 const STAGE_W = 800;
@@ -106,6 +107,7 @@ export default function CanvasStage() {
          </Group>
         )}
       </Layer>
+      <OverlayLayer />
     </Stage>
   );
 }

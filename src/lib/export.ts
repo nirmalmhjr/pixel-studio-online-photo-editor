@@ -1,7 +1,13 @@
-import { url } from "inspector";
+
+import { useEditorStore } from "@/store/editorStore";
 import { stageRef } from "./stage-ref";
 
-export function downloadImage(filename = 'pixel-studio.png'){
+export async function downloadImage(filename = 'pixel-studio.png'){
+
+    //deselect the bg color when downloading
+    useEditorStore.getState().select(null)
+    await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)))
+
     const {stage, region} = stageRef
     if(!stage || !region) return
 

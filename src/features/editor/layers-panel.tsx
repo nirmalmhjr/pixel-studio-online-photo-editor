@@ -1,7 +1,9 @@
+'use client'
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { Slider } from "@/components/ui/slider"
 import { useEditorStore } from "@/store/editorStore"
+import { useEffect } from "react"
 
 const STICKERS = ['😀', '😎', '🔥', '❤️', '⭐', '🎉', '🌈', '🐶']
 
@@ -13,10 +15,23 @@ export function LayersPanel(){
     const deleteLayer = useEditorStore(s => s.deleteLayer)
     const beginEdit = useEditorStore(s => s.beginEdit)
     const endEdit = useEditorStore(s => s.endEdit)
-
+    const select = useEditorStore(s => s.select)
 
 
     const selected = layers.find((l)=> l.id === selectedId) ?? null
+
+useEffect(() => {
+  const onKey = (e: KeyboardEvent) => {
+    const tag = (e.target as HTMLElement).tagName
+    if (tag === 'INPUT' || tag === 'TEXTAREA') return // don't delete while typing
+    if ((e.key === 'Delete' || e.key === 'Backspace') && selectedId) {
+      e.preventDefault()
+      deleteLayer(selectedId)
+    }
+  }
+  window.addEventListener('keydown', onKey)
+  return () => window.removeEventListener('keydown', onKey)
+}, [selectedId, deleteLayer])
 
     return(
         <div className="space-y-4">
@@ -33,7 +48,7 @@ export function LayersPanel(){
                         x:300,
                         y:240,
                         fontSize:40,
-                        fill:"#ffffff",
+                        fill:"#ff3b30",
                         rotation:0
                         })
                 }}
@@ -68,6 +83,33 @@ export function LayersPanel(){
                 </div>
             </section>
 
+            <section className="space-y-2">
+  <h3 className="text-sm font-medium">Layers</h3>
+  {layers.length === 0 && (
+    <p className="text-sm text-muted-foreground">Nothing added yet</p>
+  )}
+  {layers.map((l) => (
+    <div
+      key={l.id}
+      className={`flex items-center gap-2 rounded-md border p-2 text-sm ${
+        l.id === selectedId ? 'border-primary bg-muted' : ''
+      }`}
+    >
+      <div
+        role="button"
+        tabIndex={0}
+        className="flex-1 cursor-pointer truncate"
+        onClick={() => select(l.id)}
+      >
+        {l.type === 'text' ? (l.text || '(empty text)') : l.src}
+      </div>
+      <Button size="sm" variant="ghost" onClick={() => deleteLayer(l.id)}>
+        Remove
+      </Button>
+    </div>
+  ))}
+</section>
+
             {/* if text or sticker is selected */}
             {selected && (
                 <section className="space-y-3 rounded-md border p-3">
@@ -78,7 +120,7 @@ export function LayersPanel(){
                         <Input
                             value = {selected.text}
                             onFocus={beginEdit}
-                            onChange={(e)=>livelayer(selected.id,{text: e.target.value})}
+                            onChange={(e)=>liveLayer(selected.id,{text: e.target.value})}
                             onBlur={endEdit}
                         />
                         <input 
@@ -86,7 +128,7 @@ export function LayersPanel(){
                         type="color"
                         value={selected.fill}
                         onFocus={beginEdit}
-                        onChange={(e)=>livelayer(selected.id,{fill: e.target.value})}
+                        onChange={(e)=>liveLayer(selected.id,{fill: e.target.value})}
                         onBlur={endEdit}
                         />
                        
