@@ -1,8 +1,8 @@
 "use client";
 import { useEffect } from "react";
+import { LabeledSlider } from "@/components/shared/labeled-slider";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { Slider } from "@/components/ui/slider";
 import { useEditorStore } from "@/store/editorStore";
 
 const STICKERS = ["😀", "😎", "🔥", "❤️", "⭐", "🎉", "🌈", "🐶"];
@@ -135,16 +135,15 @@ export function LayersPanel() {
                 value={selected.fill}
               />
 
-              <Slider
+              <LabeledSlider
+                label="Size"
                 max={160}
                 min={12}
-                onValueChange={(v) => {
+                onChange={(fontSize) => {
                   beginEdit();
-                  liveLayer(selected.id, {
-                    fontSize: Array.isArray(v) ? v[0] : v,
-                  });
+                  liveLayer(selected.id, { fontSize });
                 }}
-                onValueCommitted={endEdit}
+                onCommit={endEdit}
                 step={1}
                 value={selected.fontSize}
               />
@@ -152,28 +151,28 @@ export function LayersPanel() {
           )}
 
           {selected.type === "sticker" && (
-            <Slider
+            <LabeledSlider
+              label="Size"
               max={4}
               min={0.5}
-              onValueChange={(v) => {
+              onChange={(scale) => {
                 beginEdit();
-                liveLayer(selected.id, {
-                  scale: Array.isArray(v) ? v[0] : v,
-                });
+                liveLayer(selected.id, { scale });
               }}
-              onValueCommitted={endEdit}
+              onCommit={endEdit}
               step={0.1}
               value={selected.scale}
             />
           )}
-          <Slider
+          <LabeledSlider
+            label="Rotation"
             max={180}
             min={-180}
-            onValueChange={(v) => {
+            onChange={(rotation) => {
               beginEdit();
-              liveLayer(selected.id, { rotation: Array.isArray(v) ? v[0] : v });
+              liveLayer(selected.id, { rotation });
             }}
-            onValueCommitted={endEdit}
+            onCommit={endEdit}
             step={1}
             value={selected.rotation}
           />

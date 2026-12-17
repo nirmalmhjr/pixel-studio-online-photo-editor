@@ -1,5 +1,5 @@
+import { LabeledSlider } from "@/components/shared/labeled-slider";
 import { Button } from "@/components/ui/button";
-import { Slider } from "@/components/ui/slider";
 import { useEditorStore } from "@/store/editorStore";
 
 const CONTROLS = [
@@ -22,32 +22,25 @@ export function AdjustPanel() {
   return (
     <div className="space-y-4">
       {CONTROLS.map((control) => (
-        <div className="space-y-2" key={control.key}>
-          <div className="flex justify-between text-sm">
-            <span id={`${control.key}-label`}>{control.label}</span>
-            <span className="text-muted-foreground tabular-nums">
-              {/* the sliders have different ranges, brightness is shown as -100 to 100 */}
-              {control.key === "brightness"
-                ? Math.round(adjustments.brightness * 100)
-                : adjustments[control.key]}
-            </span>
-          </div>
-          <Slider
-            aria-labelledby={`${control.key}-label`}
-            max={control.max}
-            min={control.min}
-            onValueChange={(value) => {
-              beginEdit();
-              liveAdjustment(
-                control.key,
-                Array.isArray(value) ? value[0] : value
-              );
-            }}
-            onValueCommitted={endEdit}
-            step={control.step}
-            value={adjustments[control.key]}
-          />
-        </div>
+        <LabeledSlider
+          // brightness goes from -1 to 1, so show it as -100 to 100
+          display={
+            control.key === "brightness"
+              ? Math.round(adjustments.brightness * 100)
+              : undefined
+          }
+          key={control.key}
+          label={control.label}
+          max={control.max}
+          min={control.min}
+          onChange={(value) => {
+            beginEdit();
+            liveAdjustment(control.key, value);
+          }}
+          onCommit={endEdit}
+          step={control.step}
+          value={adjustments[control.key]}
+        />
       ))}
 
       <Button
