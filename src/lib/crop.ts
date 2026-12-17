@@ -19,3 +19,27 @@ export function centeredCrop(
     height,
   };
 }
+
+// The selection is in fractions (0 to 1) of the photo as shown on screen.
+// The result is a crop of the unrotated photo, inside the current view.
+export function cropFromSelection(
+  view: CropRect,
+  rotation: number,
+  { x, y, width, height }: CropRect
+): CropRect {
+  // the same selection, as fractions of the view before it was rotated
+  const unrotated: Record<number, CropRect> = {
+    0: { x, y, width, height },
+    90: { x: y, y: 1 - x - width, width: height, height: width },
+    180: { x: 1 - x - width, y: 1 - y - height, width, height },
+    270: { x: 1 - y - height, y: x, width: height, height: width },
+  };
+  const part = unrotated[rotation];
+
+  return {
+    x: view.x + part.x * view.width,
+    y: view.y + part.y * view.height,
+    width: part.width * view.width,
+    height: part.height * view.height,
+  };
+}

@@ -3,7 +3,7 @@ import type { User } from "@/types/social";
 export const CURRENT_USER = {
   id: "1",
   name: "Nirmal",
-  avatar: "N",
+  avatar: '/pixel-studio.png',
 };
 
 const USERS: User[] = [CURRENT_USER];

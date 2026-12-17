@@ -7,6 +7,7 @@ import useImage from "use-image";
 import { canvasFilters } from "@/lib/filters";
 import { stageRef } from "@/lib/stage-ref";
 import { useEditorStore } from "@/store/editorStore";
+import { CropBox } from "./crop-box";
 import { OverlayLayer } from "./overlay-layer";
 
 // text and sticker positions are stored in this coordinate space.
@@ -18,6 +19,7 @@ export default function CanvasStage() {
   const { imageSrc, size, rotation, crop, adjustments, filter } =
     useEditorStore((state) => state.present);
   const select = useEditorStore((state) => state.select);
+  const cropDraft = useEditorStore((state) => state.cropDraft);
 
   const [img] = useImage(imageSrc ?? "");
   const imageRef = useRef(null as Konva.Image | null);
@@ -150,6 +152,12 @@ export default function CanvasStage() {
           clipX={photoX}
           clipY={photoY}
         />
+        {cropDraft && (
+          <CropBox
+            photo={{ x: photoX, y: photoY, width: photoW, height: photoH }}
+            selection={cropDraft}
+          />
+        )}
       </Stage>
     </div>
   );

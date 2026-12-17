@@ -10,6 +10,8 @@ interface RenderOptions {
 export async function renderImage(opts: RenderOptions = {}) {
   // deselec the bg color when downloading
   useEditorStore.getState().select(null);
+  // the crop box must not end up in the picture
+  useEditorStore.getState().setCropDraft(null);
   await new Promise((r) =>
     requestAnimationFrame(() => requestAnimationFrame(r))
   );

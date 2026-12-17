@@ -57,8 +57,8 @@ export function PostCard({ post }: { post: Post }) {
       id={post.id}
     >
       <header className="flex items-center gap-3 p-3">
-        <div className="bg-primary text-primary-foreground flex size-8 items-center justify-center rounded-full text-sm font-medium">
-          {author.avatar}
+        <div className="bg-primary text-primary-foreground flex size-8 items-center justify-center rounded-full text-sm font-medium overflow-hidden">
+          <Image src={author.avatar} alt={author.name} width={32} height={32} />
         </div>
         <span className="text-sm font-medium">{author.name}</span>
         <span className="text-muted-foreground ml-auto text-xs">

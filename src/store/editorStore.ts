@@ -1,4 +1,5 @@
 import { create } from "zustand";
+import { cropFromSelection } from "../lib/crop";
 import type {
   Adjustments,
   CropRect,
@@ -16,9 +17,12 @@ type LayerPatch = Partial<Omit<TextLayer, "id" | "type">> &
 interface EditorStore {
   activeTool: "select" | "crop" | "adjust" | "text" | "sticker";
   addLayer: (layer: Layer) => void;
-  beginEdit: () => void;
 
+  applyCrop: () => void;
+  beginEdit: () => void;
   commit: (next: EditorState) => void;
+  // the area being selected while cropping by hand, null when not cropping
+  cropDraft: CropRect | null;
   deleteLayer: (id: string) => void;
   editBase: EditorState | null;
   endEdit: () => void;
@@ -40,6 +44,7 @@ interface EditorStore {
   setActiveTool: (tool: EditorStore["activeTool"]) => void;
   setAdjustments: (key: keyof Adjustments, value: number) => void;
   setCrop: (crop: CropRect | null) => void;
+  setCropDraft: (draft: CropRect | null) => void;
   setFilter: (f: FilterName) => void;
   setImage: (src: string, widht: number, height: number) => void;
   undo: () => void;
@@ -54,12 +59,25 @@ export const useEditorStore = create(
     selectedId: null,
     activeTool: "select",
     editBase: null,
+    cropDraft: null,
+
+    setCropDraft: (cropDraft) => set({ cropDraft }),
+
+    applyCrop: () => {
+      const { present, cropDraft } = get();
+      if (!cropDraft) {
+        return;
+      }
+      const view = present.crop ?? { x: 0, y: 0, ...present.size };
+      get().setCrop(cropFromSelection(view, present.rotation, cropDraft));
+    },
 
     commit: (next) =>
       set((s) => ({
         past: [...s.past, s.present],
         present: next,
         future: [],
+        cropDraft: null,
       })),
 
     setImage: (src, width, height) => {
@@ -90,6 +108,7 @@ export const useEditorStore = create(
         return {
           past: s.past.slice(0, -1),
           present: previous,
+          cropDraft: null,
           future: [s.present, ...s.future],
         };
       }),
@@ -106,6 +125,7 @@ export const useEditorStore = create(
           past: [...s.past, s.present],
           present: next,
           future: rest,
+          cropDraft: null,
         };
       }),
 
@@ -140,6 +160,7 @@ export const useEditorStore = create(
         future: [],
         selectedId: null,
         editBase: null,
+        cropDraft: null,
       }),
 
     resetAdjustments: () =>

@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Icons } from "@/components/shared/icons";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -27,6 +27,7 @@ const RATIOS = [
 
 export function TransformPanel() {
   const size = useEditorStore((state) => state.present.size);
+  const hasImage = useEditorStore((state) => state.present.imageSrc !== null);
   const rotate = useEditorStore((state) => state.rotate);
   const setCrop = useEditorStore((state) => state.setCrop);
 
@@ -48,6 +49,7 @@ export function TransformPanel() {
 
       <section className="space-y-2">
         <h3 className="text-sm font-medium">Crop</h3>
+        {hasImage && <FreeCrop />}
         <div className="grid grid-cols-2 gap-2">
           {RATIOS.map(({ label, value }) => (
             <Button
@@ -75,6 +77,39 @@ export function TransformPanel() {
 
       {/* key remounts the form whenever size changes (undo/redo/resize), so it never shows stale numbers */}
       <ResizeForm key={`${size.width}x${size.height}`} />
+    </div>
+  );
+}
+
+function FreeCrop() {
+  const isCropping = useEditorStore((s) => s.cropDraft !== null);
+  const setCropDraft = useEditorStore((s) => s.setCropDraft);
+  const applyCrop = useEditorStore((s) => s.applyCrop);
+
+  // leaving this panel cancels a crop that was not applied
+  useEffect(() => () => setCropDraft(null), [setCropDraft]);
+
+  if (!isCropping) {
+    return (
+      <Button
+        className="w-full"
+        onClick={() =>
+          setCropDraft({ x: 0.1, y: 0.1, width: 0.8, height: 0.8 })
+        }
+        variant="outline"
+      >
+        <Icons.crop />
+        Free crop
+      </Button>
+    );
+  }
+
+  return (
+    <div className="grid grid-cols-2 gap-2">
+      <Button onClick={() => setCropDraft(null)} variant="outline">
+        Cancel
+      </Button>
+      <Button onClick={applyCrop}>Apply</Button>
     </div>
   );
 }
