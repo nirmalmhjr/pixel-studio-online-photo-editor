@@ -1,6 +1,7 @@
 "use client";
 import Image from "next/image";
 import { useState } from "react";
+import { ConfirmDialog } from "@/components/shared/confirm-dialog";
 import { Icons } from "@/components/shared/icons";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -16,6 +17,7 @@ export function PostCard({ post }: { post: Post }) {
   const [showComments, setShowComments] = useState(false);
   const [text, setText] = useState("");
   const [shareMsg, setShareMsg] = useState("");
+  const [confirmDelete, setConfirmDelete] = useState(false);
 
   const author = getUser(post.userId);
   const liked = post.likedBy.includes(CURRENT_USER.id);
@@ -100,8 +102,9 @@ export function PostCard({ post }: { post: Post }) {
           )}
           {post.userId === CURRENT_USER.id && (
             <Button
+              aria-label="Delete post"
               className="ml-auto"
-              onClick={() => removePost(post.id)}
+              onClick={() => setConfirmDelete(true)}
               size="sm"
               variant="ghost"
             >
@@ -140,6 +143,15 @@ export function PostCard({ post }: { post: Post }) {
           </div>
         )}
       </div>
+
+      <ConfirmDialog
+        confirmLabel="Delete"
+        description="Are you sure you want to delete this photo? This action cannot be undone."
+        onConfirm={() => removePost(post.id)}
+        onOpenChange={setConfirmDelete}
+        open={confirmDelete}
+        title="Delete this post?"
+      />
     </article>
   );
 }
