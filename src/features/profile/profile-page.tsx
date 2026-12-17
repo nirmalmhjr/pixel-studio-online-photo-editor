@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { useState } from "react";
 import { EmptyState } from "@/components/shared/empty-state";
@@ -12,7 +13,6 @@ import { CURRENT_USER } from "@/lib/users";
 import { useEditorStore } from "@/store/editorStore";
 import { useSocialStore } from "@/store/socialStore";
 import { PostGrid } from "./post-grid";
-import Image from "next/image";
 
 export function ProfilePage() {
   const hydrated = useHydrated();
@@ -45,8 +45,13 @@ export function ProfilePage() {
       <header className="bg-card overflow-hidden rounded-xl border">
         <div className="from-primary h-28 bg-linear-to-r via-violet-600 to-pink-500" />
         <div className="flex flex-wrap items-end gap-4 px-5 pb-5">
-          <div className="bg-primary text-primary-foreground border-card relative -mt-10 flex size-24 items-center justify-center rounded-full border-4 text-3xl font-semibold overflow-hidden">
-            <Image src={CURRENT_USER.avatar} alt={CURRENT_USER.name} width={96} height={96} />
+          <div className="bg-primary text-primary-foreground border-card relative -mt-10 flex size-24 items-center justify-center overflow-hidden rounded-full border-4 text-3xl font-semibold">
+            <Image
+              alt={CURRENT_USER.name}
+              height={96}
+              src={CURRENT_USER.avatar}
+              width={96}
+            />
           </div>
           <div className="space-y-1">
             <h1 className="text-xl font-semibold">{CURRENT_USER.name}</h1>

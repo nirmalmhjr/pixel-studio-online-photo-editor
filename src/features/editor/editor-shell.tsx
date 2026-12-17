@@ -55,7 +55,18 @@ export function EditorShell() {
           {TOOLS.map(({ value, label, Panel }) => (
             <TabsContent className="space-y-4" key={value} value={value}>
               <h2 className="text-base font-semibold">{label}</h2>
-              <Panel />
+              {!hasImage && (
+                <p className="text-muted-foreground text-sm">
+                  Add a photo to use these tools.
+                </p>
+              )}
+              {/* a disabled fieldset disables every control inside it */}
+              <fieldset
+                className="disabled:pointer-events-none disabled:opacity-50"
+                disabled={!hasImage}
+              >
+                <Panel />
+              </fieldset>
             </TabsContent>
           ))}
         </aside>

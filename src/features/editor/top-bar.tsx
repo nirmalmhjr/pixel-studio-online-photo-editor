@@ -45,7 +45,11 @@ export function TopBar() {
           Remove photo
         </Button>
       )}
-      <Button onClick={() => downloadImage()} variant="outline">
+      <Button
+        disabled={!hasImage}
+        onClick={() => downloadImage()}
+        variant="outline"
+      >
         Download
       </Button>
       <PublishDialog />

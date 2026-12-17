@@ -12,8 +12,7 @@ export function FilterPanel() {
       {FILTERS.map(({ name, css }) => (
         <button
           aria-pressed={active === name}
-          className="group cursor-pointer space-y-1 disabled:cursor-default disabled:opacity-50"
-          disabled={!imageSrc}
+          className="group cursor-pointer space-y-1"
           key={name}
           onClick={() => setFilter(name)}
           type="button"
