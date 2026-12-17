@@ -1,4 +1,5 @@
 'use client'
+import { Icons } from "@/components/shared/icons"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { Slider } from "@/components/ui/slider"
@@ -174,7 +175,10 @@ useEffect(() => {
                         onValueCommitted={endEdit}
                     />
 
-                    <Button variant='destructive'className="w-full" onClick={()=>deleteLayer(selected.id)}>Delete</Button>
+                    <Button variant='destructive'className="w-full" onClick={()=>deleteLayer(selected.id)}>
+                        {/* <Icons.trash className='size-6 text-red-500'/> */}
+                        Delete
+                        </Button>
                 </section>
             )}
         </div>
