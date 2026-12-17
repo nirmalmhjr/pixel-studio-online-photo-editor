@@ -54,9 +54,13 @@ export default function CanvasStage() {
             width={size.width}
             height={size.height}
             filters={filters}
-            brightness={adjustments.brightness}
+            brightness={1 + adjustments.brightness}
             contrast={adjustments.contrast}
             saturation={adjustments.saturation}
+            x={(STAGE_W - size.width * scale) / 2}
+            y={(STAGE_H - size.height * scale) / 2}
+            scaleX={scale}
+            scaleY={scale}
           />
         )}
       </Layer>
