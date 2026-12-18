@@ -2,7 +2,13 @@
 import { useRef, useState } from "react";
 import { useEditorStore } from "@/store/editorStore";
 
-const ACCEPTED_TYPES = ["image/jpeg", "image/png", "image/webp", "image/gif"];
+const ACCEPTED_TYPES = [
+  "image/jpeg",
+  "image/png",
+  "image/webp",
+  "image/gif",
+  "image/avif",
+];
 const MAX_SIZE_MB = 5;
 
 export function UploadDropzone() {
@@ -16,7 +22,7 @@ export function UploadDropzone() {
       return;
     }
     if (!ACCEPTED_TYPES.includes(file.type)) {
-      setError("Please choose a JPG, PNG, WebP or GIF image.");
+      setError("Please choose a JPG, PNG, WebP, GIF or AVIF image.");
       return;
     }
     if (file.size > MAX_SIZE_MB * 1024 * 1024) {
@@ -55,7 +61,7 @@ export function UploadDropzone() {
           or click to browse
         </span>
         <span className="text-muted-foreground mt-3 text-xs">
-          JPG, PNG, WebP or GIF, up to {MAX_SIZE_MB} MB
+          JPG, PNG, WebP, GIF or AVIF, up to {MAX_SIZE_MB} MB
         </span>
         {error && (
           <span className="text-destructive mt-2 text-sm">{error}</span>
