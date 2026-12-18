@@ -4,6 +4,17 @@
 
 @custom-variant dark (&:is(.dark *));
 
+/* the editor puts its tools in a side panel on wide screens, and on phones held
+   sideways (wide but not tall). Otherwise the tools go below the photo. */
+@custom-variant side {
+  @media (min-width: 64rem) {
+    @slot;
+  }
+  @media (orientation: landscape) and (min-width: 40rem) and (max-height: 32rem) {
+    @slot;
+  }
+}
+
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
@@ -130,5 +141,16 @@
   }
   input {
     @apply accent-primary;
+  }
+}
+
+/* fingers are less precise than a mouse: bigger tap targets on touch screens */
+@media (pointer: coarse) {
+  [data-slot="button"] {
+    min-width: 2.5rem;
+    min-height: 2.5rem;
+  }
+  [data-slot="input"] {
+    min-height: 2.5rem;
   }
 }

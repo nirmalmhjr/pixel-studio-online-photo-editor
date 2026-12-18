@@ -52,7 +52,8 @@ export function PublishDialog() {
   return (
     <>
       <Button disabled={!hasImage} onClick={openPreview}>
-        Preview &amp; Publish
+        <span className="sm:hidden">Publish</span>
+        <span className="hidden sm:inline">Preview &amp; Publish</span>
       </Button>
 
       <Dialog onOpenChange={setOpen} open={open}>

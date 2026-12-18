@@ -1,7 +1,9 @@
 "use client";
+import { cn } from "cn";
 import { Icons } from "@/components/shared/icons";
 import { SiteNav } from "@/components/shared/site-nav";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { useMediaQuery } from "@/hooks/use-media-query";
 import { useEditorStore } from "@/store/editorStore";
 
 import { AdjustPanel } from "./adjust-panel";
@@ -26,22 +28,32 @@ const TOOLS = [
 
 export function EditorShell() {
   const hasImage = useEditorStore((s) => s.present.imageSrc !== null);
+  // the tool tabs sit in a column beside the photo, or in a row below it
+  const sideLayout = useMediaQuery(
+    "(min-width: 64rem), (orientation: landscape) and (min-width: 40rem) and (max-height: 32rem)"
+  );
 
   return (
-    <div className="flex h-screen flex-col">
+    <div className="flex h-dvh flex-col">
       <SiteNav>
         <TopBar />
       </SiteNav>
 
       <Tabs
-        className="min-h-0 flex-1 gap-0"
+        className="side:flex-row min-h-0 flex-1 flex-col gap-0"
         defaultValue="transform"
-        orientation="vertical"
+        orientation={sideLayout ? "vertical" : "horizontal"}
       >
-        <TabsList className="w-20 justify-start gap-1 rounded-none border-r bg-transparent p-2 group-data-vertical/tabs:h-full">
+        <TabsList
+          className={cn(
+            "side:order-none side:h-full! side:w-20 side:flex-col! side:justify-start side:border-t-0 side:border-r side:p-2 order-3 h-auto! w-full flex-row! justify-around gap-1 rounded-none border-t bg-transparent p-1",
+            // nothing to edit yet: on a phone the upload box gets the whole screen
+            !hasImage && "side:inline-flex hidden"
+          )}
+        >
           {TOOLS.map(({ value, label, Icon }) => (
             <TabsTrigger
-              className="data-active:bg-primary data-active:text-primary-foreground dark:data-active:bg-primary dark:data-active:text-primary-foreground h-auto flex-none flex-col gap-1 py-2 text-[11px] group-data-vertical/tabs:justify-center dark:data-active:border-transparent"
+              className="side:flex-none side:text-[11px] data-active:bg-primary data-active:text-primary-foreground dark:data-active:bg-primary dark:data-active:text-primary-foreground h-auto flex-1 flex-col justify-center gap-1 py-2 text-[11px] dark:data-active:border-transparent"
               key={value}
               value={value}
             >
@@ -51,27 +63,21 @@ export function EditorShell() {
           ))}
         </TabsList>
 
-        <aside className="w-80 overflow-y-auto border-r p-4">
+        <aside
+          className={cn(
+            "side:order-none side:h-auto side:w-72 side:border-t-0 side:border-r order-2 h-[38dvh] w-full shrink-0 overflow-y-auto border-t p-4 xl:w-80",
+            !hasImage && "side:block hidden"
+          )}
+        >
           {TOOLS.map(({ value, label, Panel }) => (
             <TabsContent className="space-y-4" key={value} value={value}>
               <h2 className="text-base font-semibold">{label}</h2>
-              {!hasImage && (
-                <p className="text-muted-foreground text-sm">
-                  Add a photo to use these tools.
-                </p>
-              )}
-              {/* a disabled fieldset disables every control inside it */}
-              <fieldset
-                className="disabled:pointer-events-none disabled:opacity-50"
-                disabled={!hasImage}
-              >
-                <Panel />
-              </fieldset>
+              <Panel />
             </TabsContent>
           ))}
         </aside>
 
-        <main className="relative flex min-w-0 flex-1 items-center justify-center">
+        <main className="side:order-none relative order-1 flex min-h-0 min-w-0 flex-1 items-center justify-center">
           {hasImage ? <CanvasStage /> : <UploadDropzone />}
         </main>
       </Tabs>

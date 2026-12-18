@@ -94,7 +94,7 @@ export default function CanvasStage() {
 
   return (
     <div
-      className="absolute inset-6 flex items-center justify-center overflow-hidden"
+      className="side:inset-6 absolute inset-3 flex items-center justify-center overflow-hidden"
       ref={containerRef}
     >
       <Stage
@@ -154,6 +154,7 @@ export default function CanvasStage() {
         />
         {cropDraft && (
           <CropBox
+            fit={fit}
             photo={{ x: photoX, y: photoY, width: photoW, height: photoH }}
             selection={cropDraft}
           />

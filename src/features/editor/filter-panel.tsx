@@ -8,7 +8,7 @@ export function FilterPanel() {
   const setFilter = useEditorStore((s) => s.setFilter);
 
   return (
-    <div className="grid grid-cols-2 gap-3">
+    <div className="side:grid-cols-2 grid grid-cols-3 gap-3 sm:grid-cols-5">
       {FILTERS.map(({ name, css }) => (
         <button
           aria-pressed={active === name}

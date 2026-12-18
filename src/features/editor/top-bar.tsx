@@ -33,26 +33,33 @@ export function TopBar() {
   }, [undo, redo]);
 
   return (
-    <div className="ml-auto flex gap-2">
+    <div className="flex w-full items-center gap-2 min-[52rem]:w-auto">
       <Button disabled={!canUndo} onClick={undo} variant="outline">
-        <Icons.undo className="size-6" />
+        <Icons.undo className="size-5" />
       </Button>
       <Button disabled={!canRedo} onClick={redo} variant="outline">
-        <Icons.redo className="size-6" />
+        <Icons.redo className="size-5" />
       </Button>
-      {hasImage && (
-        <Button onClick={() => setConfirmRemove(true)} variant="outline">
-          Remove photo
+      <div className="ml-auto flex items-center gap-2">
+        {hasImage && (
+          <Button
+            aria-label="Remove photo"
+            onClick={() => setConfirmRemove(true)}
+            variant="outline"
+          >
+            <Icons.trash className="sm:hidden" />
+            <span className="hidden sm:inline">Remove photo</span>
+          </Button>
+        )}
+        <Button
+          disabled={!hasImage}
+          onClick={() => downloadImage()}
+          variant="outline"
+        >
+          Download
         </Button>
-      )}
-      <Button
-        disabled={!hasImage}
-        onClick={() => downloadImage()}
-        variant="outline"
-      >
-        Download
-      </Button>
-      <PublishDialog />
+        <PublishDialog />
+      </div>
 
       <ConfirmDialog
         confirmLabel="Remove"

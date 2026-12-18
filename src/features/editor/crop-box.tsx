@@ -3,22 +3,29 @@
 import type Konva from "konva";
 import { useEffect, useRef } from "react";
 import { Layer, Rect, Transformer } from "react-konva";
+import { useMediaQuery } from "@/hooks/use-media-query";
 import { useEditorStore } from "@/store/editorStore";
 import type { CropRect } from "@/types/editor";
 
-// smallest selection, in stage units
-const MIN = 20;
+// smallest selection and handle size, in screen pixels
+const MIN_PX = 32;
+const HANDLE_PX = 22;
+const HANDLE_PX_MOUSE = 10;
 
 const clamp = (value: number, min: number, max: number) =>
   Math.min(Math.max(value, min), max);
 
 interface CropBoxProps {
+  // zoom of the stage: stage units are smaller than screen pixels on a phone
+  fit: number;
   // where the photo sits inside the stage
   photo: CropRect;
   selection: CropRect;
 }
 
-export function CropBox({ photo, selection }: CropBoxProps) {
+export function CropBox({ fit, photo, selection }: CropBoxProps) {
+  const touch = useMediaQuery("(pointer: coarse)");
+  const MIN = Math.max(20, MIN_PX / fit);
   const setCropDraft = useEditorStore((s) => s.setCropDraft);
   const boxRef = useRef<Konva.Rect>(null);
   const handlesRef = useRef<Konva.Transformer>(null);
@@ -111,7 +118,8 @@ export function CropBox({ photo, selection }: CropBoxProps) {
         y={y}
       />
       <Transformer
-        anchorSize={10}
+        // handles keep their screen size however far the stage is zoomed out
+        anchorSize={touch ? HANDLE_PX : HANDLE_PX_MOUSE}
         borderStroke="white"
         flipEnabled={false}
         keepRatio={false}
