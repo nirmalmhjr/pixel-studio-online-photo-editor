@@ -1,6 +1,7 @@
 "use client";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { ThemeToggle } from "@/components/shared/theme-toggle";
 
 const LINKS = [
   { href: "/editor", label: "Editor" },
@@ -30,7 +31,10 @@ export function SiteNav({ children }: { children?: React.ReactNode }) {
           {l.label}
         </Link>
       ))}
-      {children}
+      <div className="ml-auto flex items-center gap-2">
+        {children}
+        <ThemeToggle />
+      </div>
     </nav>
   );
 }

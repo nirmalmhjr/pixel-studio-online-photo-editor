@@ -41,7 +41,7 @@ export function EditorShell() {
         <TabsList className="w-20 justify-start gap-1 rounded-none border-r bg-transparent p-2 group-data-vertical/tabs:h-full">
           {TOOLS.map(({ value, label, Icon }) => (
             <TabsTrigger
-              className="dark:data-active:bg-primary dark:data-active:text-primary-foreground h-auto flex-none flex-col gap-1 py-2 text-[11px] group-data-vertical/tabs:justify-center dark:data-active:border-transparent"
+              className="data-active:bg-primary data-active:text-primary-foreground dark:data-active:bg-primary dark:data-active:text-primary-foreground h-auto flex-none flex-col gap-1 py-2 text-[11px] group-data-vertical/tabs:justify-center dark:data-active:border-transparent"
               key={value}
               value={value}
             >
