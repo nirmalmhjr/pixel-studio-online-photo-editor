@@ -2,6 +2,9 @@
 import { useRef, useState } from "react";
 import { useEditorStore } from "@/store/editorStore";
 
+const ACCEPTED_TYPES = ["image/jpeg", "image/png", "image/webp", "image/gif"];
+const MAX_SIZE_MB = 5;
+
 export function UploadDropzone() {
   const [isDragging, setIsDragging] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -12,8 +15,12 @@ export function UploadDropzone() {
     if (!file) {
       return;
     }
-    if (!file.type.startsWith("image/")) {
-      setError("Please choose an image file.");
+    if (!ACCEPTED_TYPES.includes(file.type)) {
+      setError("Please choose a JPG, PNG, WebP or GIF image.");
+      return;
+    }
+    if (file.size > MAX_SIZE_MB * 1024 * 1024) {
+      setError(`That image is larger than ${MAX_SIZE_MB} MB.`);
       return;
     }
     setError(null);
@@ -47,14 +54,21 @@ export function UploadDropzone() {
         <span className="text-muted-foreground text-sm">
           or click to browse
         </span>
+        <span className="text-muted-foreground mt-3 text-xs">
+          JPG, PNG, WebP or GIF, up to {MAX_SIZE_MB} MB
+        </span>
         {error && (
           <span className="text-destructive mt-2 text-sm">{error}</span>
         )}
       </button>
       <input
-        accept="image/*"
+        accept={ACCEPTED_TYPES.join(",")}
         hidden
-        onChange={(e) => handleFile(e.target.files?.[0])}
+        onChange={(e) => {
+          handleFile(e.target.files?.[0]);
+          // lets the same file be picked again after an error
+          e.target.value = "";
+        }}
         ref={fileInput}
         type="file"
       />
