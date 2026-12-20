@@ -41,11 +41,11 @@ export function ProfilePage() {
   ];
 
   return (
-    <main className="mx-auto w-full max-w-3xl space-y-6 p-4">
+    <main className="mx-auto w-full max-w-3xl space-y-4 p-3 sm:space-y-6 sm:p-4">
       <header className="bg-card overflow-hidden rounded-xl border">
-        <div className="from-primary h-28 bg-linear-to-r via-violet-600 to-pink-500" />
-        <div className="flex flex-wrap items-end gap-4 px-5 pb-5">
-          <div className="bg-primary text-primary-foreground border-card relative -mt-10 flex size-24 items-center justify-center overflow-hidden rounded-full border-4 text-3xl font-semibold">
+        <div className="from-primary h-20 bg-linear-to-r via-violet-600 to-pink-500 sm:h-28" />
+        <div className="flex flex-wrap items-end gap-x-4 gap-y-3 px-4 pb-4 sm:px-5 sm:pb-5">
+          <div className="bg-primary text-primary-foreground border-card relative -mt-8 flex size-20 items-center justify-center overflow-hidden rounded-full border-4 text-3xl font-semibold sm:-mt-10 sm:size-24">
             <Image
               alt={CURRENT_USER.name}
               height={96}
@@ -55,7 +55,7 @@ export function ProfilePage() {
           </div>
           <div className="space-y-1">
             <h1 className="text-xl font-semibold">{CURRENT_USER.name}</h1>
-            <dl className="flex gap-4 text-sm">
+            <dl className="flex flex-wrap gap-x-4 text-sm">
               {stats.map((s) => (
                 <div className="flex flex-row-reverse gap-1" key={s.word}>
                   <dt className="text-muted-foreground">
@@ -67,7 +67,9 @@ export function ProfilePage() {
             </dl>
           </div>
           <Link
-            className={buttonVariants({ className: "ml-auto" })}
+            className={buttonVariants({
+              className: "w-full sm:ml-auto sm:w-auto",
+            })}
             href="/editor"
             onClick={resetEditor}
           >
@@ -113,7 +115,7 @@ export function ProfilePage() {
         open={openPost !== undefined}
       >
         {/* pt-10 leaves room for the close button above the post */}
-        <DialogContent className="max-h-[90vh] overflow-y-auto pt-10 sm:max-w-md">
+        <DialogContent className="max-h-[90dvh] overflow-y-auto pt-10 sm:max-w-md">
           <DialogTitle className="sr-only">Post</DialogTitle>
           {openPost && <PostCard post={openPost} />}
         </DialogContent>

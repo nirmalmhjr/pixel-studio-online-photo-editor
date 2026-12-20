@@ -50,7 +50,7 @@ export function TransformPanel() {
       <section className="space-y-2">
         <h3 className="text-sm font-medium">Crop</h3>
         <CropControls canCrop={hasImage}>
-          <div className="grid grid-cols-2 gap-2">
+          <div className="side:grid-cols-2 grid grid-cols-4 gap-2 sm:grid-cols-5">
             {RATIOS.map(({ label, value }) => (
               <Button
                 disabled={!hasImage}
@@ -100,15 +100,18 @@ function CropControls({
 
   if (isCropping) {
     return (
-      <div className="border-primary bg-primary/10 space-y-3 rounded-lg border p-3">
-        <p className="text-sm">
-          Drag the box or its handles over the area you want to keep.
-        </p>
-        <div className="flex justify-end gap-2">
-          <Button onClick={() => setCropDraft(null)} variant="ghost">
-            Cancel
-          </Button>
-          <Button onClick={applyCrop}>Apply crop</Button>
+      // sticky: on a phone the panel is short, Apply must stay in view
+      <div className="bg-background sticky bottom-0 z-10">
+        <div className="border-primary bg-primary/10 space-y-3 rounded-lg border p-3">
+          <p className="text-sm">
+            Drag the box or its handles over the area you want to keep.
+          </p>
+          <div className="flex justify-end gap-2">
+            <Button onClick={() => setCropDraft(null)} variant="ghost">
+              Cancel
+            </Button>
+            <Button onClick={applyCrop}>Apply crop</Button>
+          </div>
         </div>
       </div>
     );

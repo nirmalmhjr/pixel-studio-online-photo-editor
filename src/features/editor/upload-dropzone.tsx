@@ -40,7 +40,7 @@ export function UploadDropzone() {
   return (
     <>
       <button
-        className={`flex h-80 w-[32rem] cursor-pointer flex-col items-center justify-center rounded-lg border-2 border-dashed ${
+        className={`mx-4 flex h-64 w-full max-w-lg cursor-pointer flex-col items-center justify-center rounded-lg border-2 border-dashed sm:h-80 ${
           isDragging ? "border-primary bg-primary/10" : "border-border"
         }`}
         onClick={() => fileInput.current?.click()}
@@ -56,11 +56,16 @@ export function UploadDropzone() {
         }}
         type="button"
       >
-        <span className="text-lg">Drag and drop a photo here</span>
-        <span className="text-muted-foreground text-sm">
+        <span className="text-lg pointer-coarse:hidden">
+          Drag and drop a photo here
+        </span>
+        <span className="text-muted-foreground text-sm pointer-coarse:hidden">
           or click to browse
         </span>
-        <span className="text-muted-foreground mt-3 text-xs">
+        <span className="hidden text-lg pointer-coarse:inline">
+          Tap to choose a photo
+        </span>
+        <span className="text-muted-foreground mt-3 px-4 text-xs">
           JPG, PNG, WebP, GIF or AVIF, up to {MAX_SIZE_MB} MB
         </span>
         {error && (

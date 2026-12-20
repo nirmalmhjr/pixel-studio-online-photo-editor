@@ -27,7 +27,7 @@ export function FeedPage() {
   }
 
   return (
-    <main className="mx-auto w-full max-w-xl space-y-6 p-4">
+    <main className="mx-auto w-full max-w-xl space-y-4 p-3 sm:space-y-6 sm:p-4">
       <h1 className="text-xl font-semibold">Feed</h1>
 
       {posts.length === 0 ? (

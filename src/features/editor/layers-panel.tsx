@@ -91,7 +91,7 @@ export function LayersPanel() {
       {/* stickers */}
       <section className="space-y-2">
         <h3 className="text-sm font-medium">Stickers</h3>
-        <div className="grid grid-cols-4 gap-2">
+        <div className="side:grid-cols-4 grid grid-cols-6 gap-2 sm:grid-cols-8">
           {STICKERS.map(({ name, src }) => (
             <Button
               aria-label={`Add ${name} sticker`}
